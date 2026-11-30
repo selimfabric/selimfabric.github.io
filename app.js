@@ -42,7 +42,7 @@
     "Х/Б стрейч T/C K": "Stretch cotton T/C K", "Х/Б полоска 58": "Cotton stripe 58", "Х/Б полоска 59": "Cotton stripe 59", "Х/Б полоска 61B": "Cotton stripe 61B",
     "Лён Х/Б полоска 68": "Linen-cotton stripe 68", "Лён Х/Б полоска 69": "Linen-cotton stripe 69",
     "Х/Б Cotton полоска P127": "Quilted cotton stripe P127",
-    "Х/Б полоска": "Cotton stripe", "Лён Х/Б полоска": "Linen-cotton stripe", "Х/Б Cotton полоска, стёганая": "Quilted cotton stripe",
+    "Х/Б полоска": "Cotton stripe", "Полоска": "Stripe", "Полоска 55A": "Stripe 55A", "Полоска 55B": "Stripe 55B", "Полоска 63": "Stripe 63", "Полоска 64": "Stripe 64", "Лён Х/Б полоска": "Linen-cotton stripe", "Х/Б Cotton полоска, стёганая": "Quilted cotton stripe",
     // colours
     "ярко-синий": "royal blue", "бирюзовый": "teal", "ярко-зелёный": "bright green", "сиреневый": "lilac", "фиолетовый": "purple", "фисташковый": "pistachio",
     "коньячный": "cognac", "малиновый": "crimson", "сине-фиолетовый": "violet", "жёлтый": "yellow",
