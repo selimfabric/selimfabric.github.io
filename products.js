@@ -33,10 +33,10 @@ window.SHOP = {
   // [код, цвет, фото]  — порядок = порядок на сайте
   var SERIES = [
     // Студийный каталог (съёмка 23–30.11.2026): фото = обложка + макро; цвет пустой (этикетки ещё не сняты)
-    { collection: "Полоска 55A", name: "Полоска", spec: "", use: "рубашки", studyo: true, items: [
+    { collection: "Полоска 55A", desc: "Белый фон, тонкая цветная полоска", name: "Полоска", spec: "", use: "рубашки", studyo: true, items: [
       ["55A-1", ""], ["55A-2", ""], ["55A-3", ""], ["55A-4", ""], ["55A-5", ""], ["55A-6", ""], ["55A-7", ""], ["55A-8", ""], ["55A-9", ""], ["55A-10", ""], ["55A-11", ""], ["55A-12", ""], ["55A-13", ""], ["55A-14", ""], ["55A-15", ""], ["55A-16", ""], ["55A-20", ""]
     ]},
-    { collection: "Полоска 55B", name: "Полоска", spec: "", use: "рубашки", studyo: true, items: [
+    { collection: "Полоска 55B", desc: "Цветной фон, тонкая белая полоска", name: "Полоска", spec: "", use: "рубашки", studyo: true, items: [
       ["55B-1", ""], ["55B-2", ""], ["55B-3", ""], ["55B-4", ""], ["55B-5", ""], ["55B-6", ""], ["55B-7", ""], ["55B-8", ""], ["55B-10", ""], ["55B-11", ""], ["55B-12", ""], ["55B-13", ""], ["55B-14", ""], ["55B-15", ""], ["55B-16", ""], ["55B-17", ""], ["55B-18", ""], ["55B-19", ""], ["55B-20", ""]
     ]},
     { collection: "Полоска 63", name: "Полоска", spec: "", use: "рубашки", studyo: true, items: [
@@ -105,7 +105,10 @@ window.SHOP = {
       out.push({
         n: (n < 10 ? "0" : "") + n,
         name: s.name, color: it[1], code: it[0],
-        collection: s.collection, spec: s.spec, use: s.use,
+        collection: s.collection, spec: s.spec, use: s.use, desc: s.desc || "",
+        // seri başlığı: büyük seri kodu (son kelime: 55A, 58, K, P127) + kalan ad
+        sbig: s.collection.replace(/^.*\s/, ""), sname: s.collection.replace(/\s*\S+$/, ""),
+        thumb: "img/t/" + it[0] + ".webp",
         img: MODELS[it[0]] ? MODELS[it[0]][0] : "img/" + it[0] + ".webp",
         fabric: s.studyo ? "img/" + it[0] + "-makro.webp" : "img/" + it[0] + ".webp",
         models: s.studyo ? ["img/" + it[0] + ".webp"] : (MODELS[it[0]] || null)
