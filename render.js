@@ -58,9 +58,9 @@
 
     /* ---- askı: raf sağdan gelir; gömleğe / renk dairesine gelince öne çıkar, sağda serinin renkleri ve kodları ---- */
     var hang = ASKI.filter(function (k) { return byCode(k) && (!c.MEDIA || !c.MEDIA.aski || c.MEDIA.aski.indexOf(k) >= 0); });
-    // ray: solda direk, sağda duvara girer (ekran kenarından taşar) — zemin sayfayla aynı, kart yok
+    // ray: Blender'da render edilmiş paslanmaz çelik boru (img/ray: sol uç + tekrar eden orta + sağ uç), kancalar boruya oturur
     function rackStage() {
-      return '<div class="rack__stage"><span class="rack__bar" aria-hidden="true"><i class="rack__post"></i><i class="rack__cap"></i></span><ul class="rack__items">' +
+      return '<div class="rack__stage"><span class="rail" aria-hidden="true"><i class="rail__l"></i><i class="rail__m"></i><i class="rail__r"></i></span><ul class="rack__items">' +
         hang.map(function (k, i) {
           var p = byCode(k);
           return '<li class="hang" tabindex="0" data-k="' + i + '" data-idx="' + P.indexOf(p) + '" style="--i:' + i + ";--n:" + hang.length + '"><img loading="lazy" src="img/aski/' + esc(k) + '.webp" alt="' + esc(title(p) + " " + k) + '"><span class="hang__code">' + esc(tr(k)) + "</span></li>";
