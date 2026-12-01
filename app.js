@@ -24,6 +24,7 @@
     $("coll").innerHTML = R.coll;
     $("pal-tabs").innerHTML = R.palTabs; $("pal").innerHTML = R.pal;
     $("scale").innerHTML = R.scale;
+    $("rack").innerHTML = R.rack; rackSel(0); rackObs();
     $("cats").innerHTML = R.cats;
     $("picks").innerHTML = R.picks;
     $("tabs").innerHTML = R.tabs;
@@ -67,6 +68,26 @@
       document.body.classList.add("no-intro");
       if (!sheet.hidden) show(cur);
     });
+  });
+
+  /* ---------- askı ---------- */
+  function rackSel(i) {
+    var r = $("rack"); if (!r.querySelector(".hang")) return;
+    each("#rack .hang", function (h) { h.classList.toggle("on", +h.dataset.k === i); });
+    each("#rack .rack__dots button", function (b) { b.classList.toggle("on", +b.dataset.k === i); });
+    r.style.setProperty("--sel", i);
+    var info = $("rack-info"); if (info) info.innerHTML = R.rackInfo(i);
+  }
+  function rackObs() {
+    var r = $("rack");
+    if (!("IntersectionObserver" in window)) { r.classList.add("is-in"); return; }
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { r.classList.add("is-in"); o.disconnect(); } }); }, { threshold: .25 }).observe(r);
+  }
+  $("rack").addEventListener("mouseover", function (e) { var t = e.target.closest("[data-k]"); if (t) rackSel(+t.dataset.k); });
+  $("rack").addEventListener("focusin", function (e) { var t = e.target.closest("[data-k]"); if (t) rackSel(+t.dataset.k); });
+  $("rack").addEventListener("click", function (e) {
+    var k = e.target.closest(".rack__dots [data-k]"); if (k) { rackSel(+k.dataset.k); return; }
+    var t = e.target.closest(".hang, .rack__sw [data-idx], .rack__open"); if (t) open(+t.dataset.idx);
   });
 
   /* ---------- hero: kartela intro bitince hafif salınım; parmakla/fareyle dokununca numune öne çıkar ---------- */

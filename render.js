@@ -7,7 +7,11 @@
   // Hero kartelası: halkada asılı numuneler (img/kartela/<kod>.webp — gerçek kapak fotoğrafı, dişli kesim). Sıra = arkadan öne.
   var KARTELA = ["69-2", "68-5", "61B-4", "K-24", "K-50", "K-4", "64-12", "63-2", "55B-12", "55B-5", "55B-3", "55A-3"];
   // Koleksiyon mozaiği: stüdyo görselleri (img/studyo/<ad>.webp) → seri. Codex ile, gerçek kumaş fotoğrafları referans alınarak üretildi.
-  var STUDYO = [["b-sandalye", "Полоска 55B"], ["k-rulo", "Х/Б стрейч T/C K"], ["a-katli", "Полоска 55A"], ["c-genis", "Полоска 64"], ["d-keten", "Лён Х/Б полоска 68"]];
+  // v2 (kullanıcı: «full ferah, tam kadraj»): hepsi 4:5, kırpılmadan gösterilir
+  var STUDYO = [["rulo-k", "Х/Б стрейч T/C K", "K"], ["rulo-55a", "Полоска 55A", "55A"], ["rulo-55b", "Полоска 55B", "55B"],
+                ["rulo-6364", "Полоска 63", "63 · 64"], ["rulo-keten", "Лён Х/Б полоска 68", "68 · 69"], ["rulo-61b", "Х/Б полоска 61B", "61B"]];
+  // Askı (raf) bileşeni: askıda gömlekler (img/aski/<kod>.webp, şeffaf) — soldan sağa
+  var ASKI = ["55A-2", "55B-12", "63-2", "61B-4", "55B-3", "64-12", "58-28", "55A-6"];
   var A0 = 86, A1 = -8, TAG = 34;   // açı aralığı (derece): arkadaki en solda, öndeki en sağda
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -47,10 +51,29 @@
     /* ---- koleksiyon mozaiği ---- */
     var coll = STUDYO.map(function (x, i) {
       var g = null; groups.forEach(function (y) { if (y.name === x[1]) g = y; }); if (!g) return "";
-      var big = x[0] === "d-keten" ? "68 · 69" : g.big;
-      return '<a class="tile tile--' + (i + 1) + '" href="#' + slug(g.name) + '"><img loading="lazy" src="img/studyo/' + x[0] + '.webp" alt="' + esc(tr(g.name)) + '">' +
+      var big = x[2];
+      return '<a class="tile" href="#' + slug(g.name) + '"><img loading="lazy" src="img/studyo/' + x[0] + '.webp" width="880" height="1100" alt="' + esc(tr(g.name)) + '">' +
         '<span class="tile__cap"><b>' + esc(big) + "</b><span>" + esc(tr(g.sname)) + (g.desc ? " · " + esc(tr(g.desc).split(",")[0].toLowerCase()) : "") + '</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>';
     }).join("\n");
+
+    /* ---- askı: raf sağdan gelir; gömleğe / renk dairesine gelince öne çıkar, sağda serinin renkleri ve kodları ---- */
+    var hang = ASKI.filter(function (k) { return byCode(k) && (!c.MEDIA || !c.MEDIA.aski || c.MEDIA.aski.indexOf(k) >= 0); });
+    var rack = hang.length ? '<div class="rack__stage"><span class="rack__bar" aria-hidden="true"></span><ul class="rack__items">' +
+      hang.map(function (k, i) {
+        var p = byCode(k);
+        return '<li class="hang" tabindex="0" data-k="' + i + '" data-idx="' + P.indexOf(p) + '" style="--i:' + i + ";--n:" + hang.length + '"><img loading="lazy" src="img/aski/' + esc(k) + '.webp" alt="' + esc(title(p) + " " + k) + '"></li>';
+      }).join("") + '</ul></div><div class="rack__dots" role="group">' +
+      hang.map(function (k, i) { var p = byCode(k); return '<button type="button" data-k="' + i + '" aria-label="' + esc(k) + '"><img loading="lazy" src="' + esc(p.swirl || p.kapak) + '" alt=""></button>'; }).join("") +
+      '</div><aside class="rack__info" id="rack-info">' + rackInfo(0) + "</aside>" : "";
+    function rackInfo(i) {
+      var p = byCode(hang[i]); if (!p) return "";
+      var g = null; groups.forEach(function (y) { if (y.name === p.collection) g = y; });
+      return '<p class="rack__ser">' + esc(tr(p.collection)) + '</p><b class="rack__code">' + esc(tr(p.code)) + '</b><p class="rack__name">' + esc(title(p)) + "</p>" +
+        '<p class="rack__lab">' + esc(L.rackCol) + " · " + esc(L.n(g.items.length)) + '</p><div class="rack__sw">' +
+        g.items.slice(0, 15).map(function (q) {
+          return '<button type="button" class="' + (q === p ? "on" : "") + '" data-idx="' + P.indexOf(q) + '" title="' + esc(tr(q.code)) + '"><img loading="lazy" src="' + esc(q.swirl || q.kapak) + '" alt="' + esc(tr(q.code)) + '"><span>' + esc(tr(q.code)) + "</span></button>";
+        }).join("") + '</div><button type="button" class="btn btn--ink rack__open" data-idx="' + P.indexOf(p) + '">' + esc(L.rackOpen) + "</button>";
+    }
 
     /* ---- seri daireleri ---- */
     var cats = groups.map(function (g) {
@@ -131,7 +154,7 @@
       '<a href="' + esc(S.card2gis || S.map2gis) + '" target="_blank" rel="noopener" title="' + esc(S.address) + '">' + ico("pin") + "<span>" + esc(L.addr) + "</span></a>"
     ].join("\n      ");
 
-    return { groups: groups, title: title, orderMsg: orderMsg, slug: slug, wa: wa, esc: esc, palette: palette, palTabs: palTabs, pal: palette(palK), scale: scale,
+    return { rack: rack, rackInfo: rackInfo, groups: groups, title: title, orderMsg: orderMsg, slug: slug, wa: wa, esc: esc, palette: palette, palTabs: palTabs, pal: palette(palK), scale: scale,
       kartela: kartela, coll: coll, cats: cats, picks: picks, tabs: tabs, sections: sections, foot: foot };
   };
 })(typeof window !== "undefined" ? window : this);

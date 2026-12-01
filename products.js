@@ -99,7 +99,7 @@ window.SHOP = {
   };
 
   // Ana sayfa «Подборка»: [kod, model görseli sırası (1'den)] — img/m/<KOD>-NN.webp (AI model, kumaş dokusu korunarak)
-  window.PICKS = [["55A-1", 1], ["63-2", 2], ["K-4", 3], ["K-50", 3], ["58-28", 1], ["61B-4", 1], ["69-2", 4], ["68-5", 2]];
+  window.PICKS = [["55A-1", 1], ["55B-3", 2], ["K-4", 1], ["64-12", 1], ["58-28", 2], ["69-2", 1], ["K-08", 1], ["61B-4", 2]];   // 1 = podyum/stüdyo, 2 = tesettür (01.12)
 
   var M = window.MEDIA || { models: {}, swirl: [], studyo: {} };
   var STUDYO = {};   // stüdyoda kapak + makro çekilmiş kodlar (yeni çekim her zaman eskisinin yerine geçer)
