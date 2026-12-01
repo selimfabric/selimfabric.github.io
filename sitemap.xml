@@ -2,8 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://selimfabric.github.io/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://selimfabric.github.io/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/hero/kartela-el.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/studyo/b-sandalye.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/studyo/k-rulo.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/studyo/a-katli.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/studyo/c-genis.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/studyo/d-keten.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/55A-1-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/55A-2-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/55A-3-makro.webp</image:loc></image:image>
@@ -50,8 +56,8 @@
     <image:image><image:loc>https://selimfabric.github.io/img/64-1-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/64-2-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/64-5-makro.webp</image:loc></image:image>
-    <image:image><image:loc>https://selimfabric.github.io/img/64-6-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/64-6A-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/64-6-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/64-7-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/64-9-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/64-12-makro.webp</image:loc></image:image>
@@ -60,12 +66,22 @@
     <image:image><image:loc>https://selimfabric.github.io/img/64-15-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/64-16-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/64-20-makro.webp</image:loc></image:image>
-    <image:image><image:loc>https://selimfabric.github.io/img/K-01.webp</image:loc></image:image>
-    <image:image><image:loc>https://selimfabric.github.io/img/K-4.webp</image:loc></image:image>
-    <image:image><image:loc>https://selimfabric.github.io/img/K-6.webp</image:loc></image:image>
-    <image:image><image:loc>https://selimfabric.github.io/img/K-10.webp</image:loc></image:image>
-    <image:image><image:loc>https://selimfabric.github.io/img/K-12.webp</image:loc></image:image>
-    <image:image><image:loc>https://selimfabric.github.io/img/K-14.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-01-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-2-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-02-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-3-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-4-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-5-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-6-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-7-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-08-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-9-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-10-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-11-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-011-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-12-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-14-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-15-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/K-24.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/K-38.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/K-39.webp</image:loc></image:image>
@@ -113,5 +129,74 @@
     <image:image><image:loc>https://selimfabric.github.io/img/P127-3.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/P127-4.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/P127-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-1-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-2-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-3-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-4-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-5-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-6-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-7-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-8-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-9-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-10-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-11-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-12-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-13-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-14-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-15-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-16-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/55A-20-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/63-2-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/63-6-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-01-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-4-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-6-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-10-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-12-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-14-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-24-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-38-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-39-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-42-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-44-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-46-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-50-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-52-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/K-53-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/58-28-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/58-25-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/58-23-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/58-16-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/59-13-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-2-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-3-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-4-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-5-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-6-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-8-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-9-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-10-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-11-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-12-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-13-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-14-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-15-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-16-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-17-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/61B-18-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/68-1-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/68-2-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/68-5-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/68-7-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/68-10-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/68-13-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/68-15-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/69-1-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/69-2-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/69-3-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/69-5-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/69-7-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/69-10-01.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/m/69-13-01.webp</image:loc></image:image>
   </url>
 </urlset>

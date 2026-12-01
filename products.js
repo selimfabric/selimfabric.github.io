@@ -33,19 +33,19 @@ window.SHOP = {
   // [код, цвет, фото]  — порядок = порядок на сайте
   var SERIES = [
     // Студийный каталог (съёмка 23–30.11.2026): фото = обложка + макро; цвет пустой (этикетки ещё не сняты)
-    { collection: "Полоска 55A", desc: "Белый фон, тонкая цветная полоска", name: "Полоска", spec: "", use: "рубашки", studyo: true, items: [
+    { collection: "Полоска 55A", fam: "55A", desc: "Белый фон, тонкая цветная полоска", name: "Полоска", spec: "", use: "рубашки", items: [
       ["55A-1", ""], ["55A-2", ""], ["55A-3", ""], ["55A-4", ""], ["55A-5", ""], ["55A-6", ""], ["55A-7", ""], ["55A-8", ""], ["55A-9", ""], ["55A-10", ""], ["55A-11", ""], ["55A-12", ""], ["55A-13", ""], ["55A-14", ""], ["55A-15", ""], ["55A-16", ""], ["55A-20", ""]
     ]},
-    { collection: "Полоска 55B", desc: "Цветной фон, тонкая белая полоска", name: "Полоска", spec: "", use: "рубашки", studyo: true, items: [
+    { collection: "Полоска 55B", fam: "55B", desc: "Цветной фон, тонкая белая полоска", name: "Полоска", spec: "", use: "рубашки", items: [
       ["55B-1", ""], ["55B-2", ""], ["55B-3", ""], ["55B-4", ""], ["55B-5", ""], ["55B-6", ""], ["55B-7", ""], ["55B-8", ""], ["55B-10", ""], ["55B-11", ""], ["55B-12", ""], ["55B-13", ""], ["55B-14", ""], ["55B-15", ""], ["55B-16", ""], ["55B-17", ""], ["55B-18", ""], ["55B-19", ""], ["55B-20", ""]
     ]},
-    { collection: "Полоска 63", name: "Полоска", spec: "", use: "рубашки", studyo: true, items: [
+    { collection: "Полоска 63", fam: "63", name: "Полоска", spec: "", use: "рубашки", items: [
       ["63-2", ""], ["63-6", ""], ["63-7", ""], ["63-9", ""], ["63-13", ""], ["63-14", ""], ["63-15", ""]
     ]},
-    { collection: "Полоска 64", name: "Полоска", spec: "", use: "рубашки", studyo: true, items: [
+    { collection: "Полоска 64", fam: "64", name: "Полоска", spec: "", use: "рубашки", items: [
       ["64-1", ""], ["64-2", ""], ["64-5", ""], ["64-6", ""], ["64-6A", ""], ["64-7", ""], ["64-9", ""], ["64-12", ""], ["64-13", ""], ["64-14", ""], ["64-15", ""], ["64-16", ""], ["64-20", ""]
     ]},
-    { collection: "Х/Б стрейч T/C K", name: "Х/Б стрейч", spec: SPEC_K, use: "рубашки, в т.ч. школьные", items: [
+    { collection: "Х/Б стрейч T/C K", fam: "K", name: "Х/Б стрейч", spec: SPEC_K, use: "рубашки, в т.ч. школьные", items: [
       ["K-01", "чёрный"], ["K-4", "ярко-синий"], ["K-6", "сиреневый"], ["K-10", "фиолетовый"],
       ["K-12", "бирюзовый"], ["K-14", "тёмно-зелёный"], ["K-24", "фисташковый"], ["K-38", "ярко-зелёный"], ["K-39", "тёмно-синий"],
       ["K-42", ""], ["K-44", ""], ["K-46", "коньячный"], ["K-50", "малиновый"],
@@ -98,20 +98,40 @@ window.SHOP = {
     "69-10": ["img/model/69-10.webp"]
   };
 
+  // Ana sayfa «Подборка»: [kod, model görseli sırası (1'den)] — img/m/<KOD>-NN.webp (AI model, kumaş dokusu korunarak)
+  window.PICKS = [["55A-1", 1], ["63-2", 2], ["K-4", 3], ["K-50", 3], ["58-28", 1], ["61B-4", 1], ["69-2", 4], ["68-5", 2]];
+
+  var M = window.MEDIA || { models: {}, swirl: [], studyo: {} };
+  var STUDYO = {};   // stüdyoda kapak + makro çekilmiş kodlar (yeni çekim her zaman eskisinin yerine geçer)
+  Object.keys(M.studyo || {}).forEach(function (f) { M.studyo[f].forEach(function (k) { STUDYO[k] = 1; }); });
+  function num(k) { var m = /-0*(\d+)/.exec(k); return m ? +m[1] : 0; }
+
   var out = [], n = 0;
   SERIES.forEach(function (s) {
+    // Stüdyo ailesi: stüdyoda yeni çekilen kodlar otomatik eklenir (renk adı etiketten girilene kadar boş)
+    if (s.fam && M.studyo && M.studyo[s.fam]) {
+      var have = s.items.map(function (it) { return it[0]; });
+      M.studyo[s.fam].forEach(function (k) { if (have.indexOf(k) < 0) s.items.push([k, ""]); });
+      s.items.sort(function (a, b) { return num(a[0]) - num(b[0]) || (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0); });
+    }
     s.items.forEach(function (it) {
       n++;
+      var code = it[0], ai = M.models[code] || [], old = MODELS[code] || [], st = !!STUDYO[code];
+      var swirl = M.swirl.indexOf(code) >= 0 ? "img/sw/" + code + ".webp" : null;   // stüdyo «karışık» (yuvarlak çevrilmiş) çekim
+      var kapak = "img/" + code + ".webp", makro = st ? "img/" + code + "-makro.webp" : null;
+      var models = ai.length ? ai : old;
+      var gallery = models.concat([swirl, kapak, makro]).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
+      var img = models[0] || swirl || kapak;                       // kart: önce bu kumaştan dikilmiş model
+      var sw = img === swirl ? kapak : (swirl || (makro || kapak));  // kartın köşesindeki yuvarlak kumaş
       out.push({
         n: (n < 10 ? "0" : "") + n,
-        name: s.name, color: it[1], code: it[0],
+        name: s.name, color: it[1], code: code,
         collection: s.collection, spec: s.spec, use: s.use, desc: s.desc || "",
         // seri başlığı: büyük seri kodu (son kelime: 55A, 58, K, P127) + kalan ad
         sbig: s.collection.replace(/^.*\s/, ""), sname: s.collection.replace(/\s*\S+$/, ""),
-        thumb: "img/t/" + it[0] + ".webp",
-        img: MODELS[it[0]] ? MODELS[it[0]][0] : "img/" + it[0] + ".webp",
-        fabric: s.studyo ? "img/" + it[0] + "-makro.webp" : "img/" + it[0] + ".webp",
-        models: s.studyo ? ["img/" + it[0] + ".webp"] : (MODELS[it[0]] || null)
+        img: img, sw: sw, chip: "img/cip/" + code + ".webp",
+        fabric: makro || kapak, swirl: swirl, kapak: kapak,
+        models: models, gallery: gallery
       });
     });
   });

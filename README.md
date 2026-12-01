@@ -5,4 +5,6 @@
 - Товары: `products.js` (название, код, фото), контакты — `SHOP` там же
 - Фото: папка `img/` (`img/og.jpg` — превью для соцсетей, 1200×630)
 - SEO: `robots.txt`, `sitemap.xml`, JSON-LD и HTML-версия каталога в `index.html` (блоки `<!--pre:…-->`)
-- После любого изменения `products.js`: из корня проекта `node scripts/site_prerender.js` — обновляет блоки в `index.html` и `sitemap.xml`
+- Разметка — `render.js` (общая для `app.js` и пре-рендера), тексты RU/EN — `i18n.js`, список фото — `media.js` (генерируется)
+- Фото витрины: `python3 scripts/site_gorsel.py` (из корня проекта) → `img/kartela/` (образцы с зубчатым краем для кольца), `img/sw/` (ткань «вращением»), `img/cat/` (круги серий), `img/m/` (образы), `media.js`
+- После любого изменения `products.js` или фото: из корня проекта `node scripts/site_prerender.js` — обновляет блоки в `index.html` и `sitemap.xml`

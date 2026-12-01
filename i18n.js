@@ -1,0 +1,79 @@
+/* Arayüz metinleri (RU ana, EN global) + ürün kelimeleri RU→EN. app.js ve scripts/site_prerender.js kullanır. */
+(function (root) {
+  function ruN(k, one, few, many) { var a = k % 10, b = k % 100; return k + " " + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? few : many); }
+  root.UI = {
+    ru: {
+      write: "Связаться", m1: "Серии", m2: "Образы", m5: "Коллекции", cta2: "Коллекции",
+      heroNote: "Бишкек · рынок Ала-Тоо · отправка в KG, KZ, UZ, RU",
+      palH: "Палитра", palP: "Все цвета серии сразу — нажмите на цвет, чтобы открыть ткань", m6: "Палитра",
+      scaleH: "Размер полоски", scaleP: "Одна линейка — все серии полоски в одном масштабе. Шаг измерен линейкой на нашей съёмке.", step: "шаг ≈", mm: "мм", cm: "см", dec: ",",
+      collH: "Коллекции", collP: "Серии тканей в студии — нажмите, чтобы открыть цвета серии", m3: "Каталог", m4: "Контакты",
+      code: "Код", order: "Заказать в WhatsApp", order0: "Написать в WhatsApp", cta: "Смотреть каталог",
+      addr: "Ала-Тоо (Мадина), блок А, A1/2-22 С", addrFull: "Рынок Ала-Тоо (бывш. Мадина), блок А, A1/2-22 С, Бишкек",
+      orderAria: "Заказать в WhatsApp", note: "Только оптом, рулонами (~100 м)", use: "Для: ",
+      hello: "Здравствуйте! Пишу с сайта.",
+      msg: function (t, code, n) { return "Здравствуйте! Ткань оптом: " + t + ", код " + code + " (№" + n + "). Рулонов: "; },
+      title: "Ткани оптом в Бишкеке: Х/Б полоска, лён, стрейч T/C — рынок Ала-Тоо (Мадина) | SELIM Fabric",
+      h1: "Рубашечные ткани оптом в Бишкеке",
+      lead: "Х/Б полоска, лён и однотонный стрейч T/C для швейных производств. Оптовые поставки рулонами из Бишкека.",
+      catsH: "Серии тканей", catsP: "Нажмите на серию — откроются все цвета",
+      picksH: "Ткань и образ", picksP: "Что шьют из наших тканей — нажмите, чтобы увидеть ткань и код", look: "Образ",
+      catH: "Каталог", catP: "Код ткани — на каждой карточке. Нажмите на карточку, чтобы увидеть ткань и образы.",
+      shopH: "Вся палитра — вживую в магазине", shopP: "Приходите: потрогайте ткань и сверьте цвет при дневном свете. Цвет на экране может немного отличаться.",
+      s1: "Выберите ткань и запомните код", s2: "Напишите код в WhatsApp", s3: "Отправим рулоны в KG, KZ, UZ, RU",
+      route: "Маршрут в 2GIS", qr: "Наведите камеру телефона — откроется WhatsApp", hours: "Ежедневно 09:00–18:00",
+      n: function (k) { return ruN(k, "цвет", "цвета", "цветов"); },
+      looks: function (k) { return ruN(k, "образ", "образа", "образов"); }
+    },
+    en: {
+      write: "Contact", m1: "Series", m2: "Looks", m5: "Collections", cta2: "Collections",
+      heroNote: "Bishkek · Ala-Too Market · shipping to KG, KZ, UZ, RU",
+      palH: "Palette", palP: "Every colour of a series at once — tap a colour to open the fabric", m6: "Palette",
+      scaleH: "Stripe size", scaleP: "One ruler — every stripe series at the same scale. Repeat measured with a ruler in our studio shots.", step: "repeat ≈", mm: "mm", cm: "cm", dec: ".",
+      collH: "Collections", collP: "Our fabric series in the studio — tap to open the colours of a series", m3: "Catalogue", m4: "Contacts",
+      code: "Code", order: "Order on WhatsApp", order0: "Message us on WhatsApp", cta: "View catalogue",
+      addr: "Ala-Too Market, Block A, A1/2-22 C", addrFull: "Ala-Too Market (former Madina), Block A, A1/2-22 C, Bishkek",
+      orderAria: "Order on WhatsApp", note: "Wholesale only, by the roll (~100 m)", use: "For: ",
+      hello: "Hello! I'm writing from your website.",
+      msg: function (t, code, n) { return "Hello! Wholesale fabric: " + t + ", code " + code + " (No. " + n + "). Rolls: "; },
+      title: "Wholesale fabrics in Bishkek: cotton stripe, linen, stretch T/C — Ala-Too Market | SELIM Fabric",
+      h1: "Wholesale shirting fabrics in Bishkek",
+      lead: "Cotton stripes, linen and plain stretch T/C for garment makers. Wholesale supply by the roll from Bishkek.",
+      catsH: "Fabric series", catsP: "Tap a series to see all its colours",
+      picksH: "Fabric and look", picksP: "What is sewn from our fabrics — tap to see the fabric and its code", look: "Look",
+      catH: "Catalogue", catP: "Every card shows the fabric code. Tap a card to see the fabric and looks.",
+      shopH: "See the full range in our shop", shopP: "Come and feel the fabric and check the colour in daylight. Screen colours may differ slightly.",
+      s1: "Pick a fabric and note its code", s2: "Send the code on WhatsApp", s3: "We ship rolls to KG, KZ, UZ, RU",
+      route: "Route in 2GIS", qr: "Point your phone camera — WhatsApp opens", hours: "Daily 09:00–18:00",
+      n: function (k) { return k + (k === 1 ? " colour" : " colours"); },
+      looks: function (k) { return k + (k === 1 ? " look" : " looks"); }
+    }
+  };
+  // product words (RU in products.js -> EN)
+  root.EN = {
+    "Жаккард": "Jacquard", "Жаккард 26": "Jacquard 26", "Жаккард 8817": "Jacquard 8817", "Жаккард 8804": "Jacquard 8804",
+    "Хлопок (Х/Б)": "Cotton", "Стрейч": "Stretch",
+    "100% Х/Б": "100% Cotton", "Х/Б без стрейча": "Cotton, non-stretch", "Х/Б стрейч": "Stretch cotton",
+    "Х/Б 100%": "CO-100", "Х/Б": "Cotton",
+    "цветной набор": "multicolour set", "серый": "grey", "чёрный": "black", "серебристый": "silver",
+    "коричневый": "brown", "зелёный": "green", "голубой": "light blue", "оливковый": "olive",
+    "тёмно-зелёный": "dark green", "тёмно-синий": "navy",
+    "Стрейч хлопок-лён, лёгкий и дышащий": "Stretch cotton-linen, light and breathable",
+    // current catalog (series / names)
+    "Х/Б стрейч T/C K": "Stretch cotton T/C K", "Х/Б полоска 58": "Cotton stripe 58", "Х/Б полоска 59": "Cotton stripe 59", "Х/Б полоска 61B": "Cotton stripe 61B",
+    "Лён Х/Б полоска 68": "Linen-cotton stripe 68", "Лён Х/Б полоска 69": "Linen-cotton stripe 69",
+    "Х/Б Cotton полоска P127": "Quilted cotton stripe P127",
+    "Х/Б полоска": "Cotton stripe", "Полоска": "Stripe", "Х/Б стрейч T/C": "Stretch cotton T/C", "Х/Б Cotton полоска": "Quilted cotton stripe", "Полоска 55A": "Stripe 55A", "Полоска 55B": "Stripe 55B", "Полоска 63": "Stripe 63", "Полоска 64": "Stripe 64", "Белый фон, тонкая цветная полоска": "White ground, fine coloured stripe", "Цветной фон, тонкая белая полоска": "Coloured ground, fine white stripe", "Лён Х/Б полоска": "Linen-cotton stripe", "Х/Б Cotton полоска, стёганая": "Quilted cotton stripe",
+    // colours
+    "ярко-синий": "royal blue", "бирюзовый": "teal", "ярко-зелёный": "bright green", "сиреневый": "lilac", "фиолетовый": "purple", "фисташковый": "pistachio",
+    "коньячный": "cognac", "малиновый": "crimson", "сине-фиолетовый": "violet", "жёлтый": "yellow",
+    "тёмно-синяя полоска": "navy stripe", "бордовая полоска": "burgundy stripe", "оливковая полоска": "olive stripe",
+    "серо-голубая полоска": "grey-blue stripe", "голубая полоска": "light blue stripe", "синяя полоска": "blue stripe",
+    "серая полоска": "grey stripe", "жёлтая полоска": "yellow stripe", "бежевая полоска": "beige stripe",
+    "коричневая полоска": "brown stripe", "чёрно-белая полоска": "black & white stripe",
+    "белая с синей полоской": "white with blue stripe",
+    // specs / use
+    "ширина ~150 см": "width ~150 cm",
+    "школьная форма, медформа, рубашки": "school uniforms, medical uniforms, shirts", "рубашки": "shirts", "рубашки, в т.ч. школьные": "shirts, incl. school shirts"
+  };
+})(typeof window !== "undefined" ? window : this);
