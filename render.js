@@ -52,9 +52,10 @@
     var coll = STUDYO.map(function (x, i) {
       var g = null; groups.forEach(function (y) { if (y.name === x[1]) g = y; }); if (!g) return "";
       var big = x[2];
-      return '<a class="tile" href="#' + slug(g.name) + '"><img loading="lazy" src="img/studyo/' + x[0] + '.webp" width="880" height="1100" alt="' + esc(tr(g.name)) + '">' +
+      return '<a class="tile" href="#' + slug(g.name) + '"><img loading="lazy" src="img/studyo/' + x[0] + '.webp" width="880" height="1100" alt="' + esc(tr(g.name)) + '" draggable="false">' +
         '<span class="tile__cap"><b>' + esc(big) + "</b><span>" + esc(tr(g.sname)) + (g.desc ? " · " + esc(tr(g.desc).split(",")[0].toLowerCase()) : "") + '</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>';
     }).join("\n");
+    coll = coll + '<div class="coll__dup" aria-hidden="true">' + coll.replace(/<a class="tile"/g, '<a tabindex="-1" class="tile"') + "</div>";   // dikişsiz döngü için ikinci kopya
 
     /* ---- askı: raf sağdan gelir; gömleğe / renk dairesine gelince öne çıkar, sağda serinin renkleri ve kodları ---- */
     var hang = ASKI.filter(function (k) { return byCode(k) && (!c.MEDIA || !c.MEDIA.aski || c.MEDIA.aski.indexOf(k) >= 0); });

@@ -101,6 +101,7 @@
     sDots.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i === sCur); });
     var hr = $("hrack");
     if (hr) { hr.classList.remove("is-in"); if (sCur === 1) { void hr.offsetWidth; hr.classList.add("is-in"); } }
+
   }
   function play() { clearInterval(sTimer); sTimer = setInterval(function () { slide(sCur + 1); }, 6500); }
   sDots.addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) { slide(+b.dataset.s); play(); } });
