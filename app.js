@@ -21,7 +21,7 @@
   function build() {
     R = window.RENDER({ P: P, S: S, PICKS: window.PICKS, MEDIA: window.MEDIA, L: L(), tr: tr });
     $("kartela").innerHTML = R.kartela;
-    $("coll").innerHTML = R.coll;
+    if ($("coll")) $("coll").innerHTML = R.coll;
     $("pal-tabs").innerHTML = R.palTabs; $("pal").innerHTML = R.pal;
     $("scale").innerHTML = R.scale;
     $("rack").innerHTML = R.rack; $("hrack-wrap").innerHTML = R.heroRack;

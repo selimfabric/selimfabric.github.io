@@ -3,7 +3,7 @@
   function ruN(k, one, few, many) { var a = k % 10, b = k % 100; return k + " " + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? few : many); }
   root.UI = {
     ru: {
-      write: "Связаться", m1: "Серии", m2: "Образы", m5: "Коллекции", cta2: "Коллекции",
+      write: "Связаться", m1: "Серии", m2: "Образы", m5: "Коллекции", cta2: "Серии тканей",
       heroNote: "Бишкек · рынок Ала-Тоо · отправка в KG, KZ, UZ, RU",
       palH: "Палитра", palP: "Все цвета серии сразу — нажмите на цвет, чтобы открыть ткань", m6: "Палитра",
       scaleH: "Размер полоски", scaleP: "Одна линейка — все серии полоски в одном масштабе. 55A и 55B измерены линейкой на нашей съёмке.", step: "шаг ≈", mm: "мм", cm: "см", dec: ",", est: "оценка",
@@ -27,7 +27,7 @@
       looks: function (k) { return ruN(k, "образ", "образа", "образов"); }
     },
     en: {
-      write: "Contact", m1: "Series", m2: "Looks", m5: "Collections", cta2: "Collections",
+      write: "Contact", m1: "Series", m2: "Looks", m5: "Collections", cta2: "Fabric series",
       heroNote: "Bishkek · Ala-Too Market · shipping to KG, KZ, UZ, RU",
       palH: "Palette", palP: "Every colour of a series at once — tap a colour to open the fabric", m6: "Palette",
       scaleH: "Stripe size", scaleP: "One ruler — every stripe series at the same scale. 55A and 55B measured with a ruler in our studio shots.", step: "repeat ≈", mm: "mm", cm: "cm", dec: ".", est: "estimate",
