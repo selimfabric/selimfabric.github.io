@@ -22,6 +22,7 @@
 
   root.RENDER = function (c) {
     var P = c.P, S = c.S, L = c.L, tr = c.tr;
+    var V = c.MEDIA && c.MEDIA.v ? "?v=" + c.MEDIA.v : "";      // önbellek kırıcı (görsel içeriği değişince)
     function title(p) { return tr(p.name) + (p.color ? ", " + tr(p.color) : ""); }
     function orderMsg(p) { return L.msg(title(p), tr(p.code), p.n); }
     function byCode(k) { for (var i = 0; i < P.length; i++) if (P[i].code === k) return P[i]; return null; }
@@ -40,7 +41,7 @@
       var p = byCode(k); if (!p) return "";
       var a = (A0 + (A1 - A0) * i / (n - 1)).toFixed(1);
       return '<a class="sw" href="#' + slug(p.collection) + '" style="--i:' + i + ';--a:' + a + 'deg" aria-label="' + esc(tr(p.collection) + " · " + p.code) + '">' +
-        '<img src="img/kartela/' + k + '.webp" width="560" height="560" alt="' + esc(title(p) + " " + p.code) + '"' + (i > n - 4 ? "" : ' loading="lazy"') + '>' +
+        '<img src="img/kartela/' + k + '.webp' + V + '" width="560" height="560" alt="' + esc(title(p) + " " + p.code) + '"' + (i > n - 4 ? "" : ' loading="lazy"') + '>' +
         '<span class="sw__code">' + esc(tr(p.code)) + "</span></a>";
     }).join("");
     var kartela = '<svg class="ring ring--back" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/></svg>' +
@@ -52,7 +53,7 @@
     var coll = STUDYO.map(function (x, i) {
       var g = null; groups.forEach(function (y) { if (y.name === x[1]) g = y; }); if (!g) return "";
       var big = x[2];
-      return '<a class="tile" href="#' + slug(g.name) + '"><img loading="lazy" src="img/studyo/' + x[0] + '.webp" width="880" height="1100" alt="' + esc(tr(g.name)) + '" draggable="false">' +
+      return '<a class="tile" href="#' + slug(g.name) + '"><img loading="lazy" src="img/studyo/' + x[0] + '.webp' + V + '" width="880" height="1100" alt="' + esc(tr(g.name)) + '" draggable="false">' +
         '<span class="tile__cap"><b>' + esc(big) + "</b><span>" + esc(tr(g.sname)) + (g.desc ? " · " + esc(tr(g.desc).split(",")[0].toLowerCase()) : "") + '</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>';
     }).join("\n");
     coll = coll + '<div class="coll__dup" aria-hidden="true">' + coll.replace(/<a class="tile"/g, '<a tabindex="-1" class="tile"') + "</div>";   // dikişsiz döngü için ikinci kopya
@@ -61,10 +62,10 @@
     var hang = ASKI.filter(function (k) { return byCode(k) && (!c.MEDIA || !c.MEDIA.aski || c.MEDIA.aski.indexOf(k) >= 0); });
     // ray: Blender'da render edilmiş paslanmaz çelik boru (img/ray: sol uç + tekrar eden orta + sağ uç), kancalar boruya oturur
     function rackStage() {
-      return '<div class="rack__stage"><span class="rail" aria-hidden="true"><i class="rail__l"></i><i class="rail__m"></i><i class="rail__r"></i></span><ul class="rack__items">' +
+      return '<div class="rack__stage"><span class="rail" aria-hidden="true" style="--rl:url(img/ray/sol.webp' + V + ');--rm:url(img/ray/orta.webp' + V + ');--rr:url(img/ray/sag.webp' + V + ')"><i class="rail__l"></i><i class="rail__m"></i><i class="rail__r"></i></span><ul class="rack__items">' +
         hang.map(function (k, i) {
           var p = byCode(k);
-          return '<li class="hang" tabindex="0" data-k="' + i + '" data-idx="' + P.indexOf(p) + '" style="--i:' + i + ";--n:" + hang.length + '"><img loading="lazy" src="img/aski/' + esc(k) + '.webp" alt="' + esc(title(p) + " " + k) + '"><span class="hang__code">' + esc(tr(k)) + "</span></li>";
+          return '<li class="hang" tabindex="0" data-k="' + i + '" data-idx="' + P.indexOf(p) + '" style="--i:' + i + ";--n:" + hang.length + '"><img loading="lazy" src="img/aski/' + esc(k) + '.webp' + V + '" alt="' + esc(title(p) + " " + k) + '"><span class="hang__code">' + esc(tr(k)) + "</span></li>";
         }).join("") + '</ul></div><div class="rack__dots" role="group">' +
         hang.map(function (k, i) { var p = byCode(k); return '<button type="button" data-k="' + i + '" aria-label="' + esc(k) + '"><img loading="lazy" src="' + esc(p.swirl || p.kapak) + '" alt=""></button>'; }).join("") + "</div>";
     }
@@ -83,7 +84,7 @@
     /* ---- seri daireleri ---- */
     var cats = groups.map(function (g) {
       var kind = g.desc ? tr(g.desc).split(",")[0] : "";
-      return '<a class="cat" href="#' + slug(g.name) + '"><span class="cat__img"><img loading="lazy" src="img/cat/' + esc(g.big) + '.webp" width="440" height="440" alt="' +
+      return '<a class="cat" href="#' + slug(g.name) + '"><span class="cat__img"><img loading="lazy" src="img/cat/' + esc(g.big) + '.webp' + V + '" width="440" height="440" alt="' +
         esc(tr(g.name)) + '"></span><b class="cat__big">' + esc(g.big) + '</b><span class="cat__name">' + esc(tr(g.sname)) + (kind ? " · " + esc(kind.toLowerCase()) : "") +
         '</span><small class="cat__n">' + esc(L.n(g.items.length)) + "</small></a>";
     }).join("\n");

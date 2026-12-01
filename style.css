@@ -356,9 +356,9 @@ svg { width: 20px; height: 20px; flex: none; }
   --ih: calc(var(--hw) / .68); --rod: calc(var(--ih) * .028); --ry: calc(var(--rod) * 2.6 + 8px); height: calc(var(--ry) + var(--ih) + 16px); }
 .rail { position: absolute; z-index: 0; left: 0; right: 0; top: calc(var(--ry) - var(--rod) * 2.27); height: calc(var(--rod) * 4.54); display: flex; pointer-events: none; }
 .rail i { display: block; height: 100%; }
-.rail__l, .rail__r { flex: none; aspect-ratio: 146 / 118; background: url(img/ray/sol.webp) 0 0 / 100% 100% no-repeat; }
-.rail__r { background-image: url(img/ray/sag.webp); }
-.rail__m { flex: 1; background: url(img/ray/orta.webp) 0 0 / auto 100% repeat-x; }
+.rail__l, .rail__r { flex: none; aspect-ratio: 146 / 118; background: var(--rl, url(img/ray/sol.webp)) 0 0 / 100% 100% no-repeat; }
+.rail__r { background-image: var(--rr, url(img/ray/sag.webp)); }
+.rail__m { flex: 1; background: var(--rm, url(img/ray/orta.webp)) 0 0 / auto 100% repeat-x; }
 .rack__items { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
 .hang { position: absolute; top: calc(var(--ry) - var(--ih) * .0147); width: var(--hw); height: var(--ih); cursor: pointer;
   left: calc(var(--pad) + var(--i) * (100cqw - 2 * var(--pad) - var(--hw)) / (var(--n) - 1));
