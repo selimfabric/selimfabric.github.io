@@ -24,8 +24,8 @@
     if ($("coll")) $("coll").innerHTML = R.coll;
     $("pal-tabs").innerHTML = R.palTabs; $("pal").innerHTML = R.pal;
     $("scale").innerHTML = R.scale;
-    $("rack").innerHTML = R.rack; $("hrack-wrap").innerHTML = R.heroRack;
-    rackSel($("rack"), 0); rackSel($("hrack"), 3); rackObs($("rack"));
+    $("rack").innerHTML = R.rack; rackSel($("rack"), 0); rackObs($("rack"));
+    if (heroReady) heroRack();
     $("cats").innerHTML = R.cats;
     $("picks").innerHTML = R.picks;
     $("tabs").innerHTML = R.tabs;
@@ -56,8 +56,12 @@
     }, { rootMargin: "-35% 0px -60% 0px" });
   }
 
+  // hero askı slaytı (gizli ikinci slayt) ilk açılışta indirilmez; sayfa yüklendikten sonra eklenir
+  var heroReady = false;
+  function heroRack() { $("hrack-wrap").innerHTML = R.heroRack; rackSel($("hrack"), 3); }
   build();
   applyLang();
+  window.addEventListener("load", function () { setTimeout(function () { heroReady = true; heroRack(); }, 400); });
 
   each("[data-lang]", function (b) {
     b.addEventListener("click", function () {

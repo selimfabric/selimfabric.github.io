@@ -121,15 +121,15 @@ window.SHOP = {
       var kapak = "img/" + code + ".webp", makro = st ? "img/" + code + "-makro.webp" : null;
       var models = ai.length ? ai : old;
       var gallery = models.concat([swirl, kapak, makro]).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
-      var img = models[0] || swirl || kapak;                       // kart: önce bu kumaştan dikilmiş model
-      var sw = img === swirl ? kapak : (swirl || (makro || kapak));  // kartın köşesindeki yuvarlak kumaş
+      var img = models[0] || "img/k/" + code + ".webp";          // kart: önce bu kumaştan dikilmiş model; yoksa kumaşın 600 px kopyası
+      var sw = "img/t2/" + code + ".webp";                         // yuvarlak kumaş daireleri: 160 px küçük kopya (hız)
       out.push({
         n: (n < 10 ? "0" : "") + n,
         name: s.name, color: it[1], code: code,
         collection: s.collection, spec: s.spec, use: s.use, desc: s.desc || "",
         // seri başlığı: büyük seri kodu (son kelime: 55A, 58, K, P127) + kalan ad
         sbig: s.collection.replace(/^.*\s/, ""), sname: s.collection.replace(/\s*\S+$/, ""),
-        img: img, sw: sw, chip: "img/cip/" + code + ".webp",
+        img: img, sw: sw, t2: sw, chip: "img/cip/" + code + ".webp",
         fabric: makro || kapak, swirl: swirl, kapak: kapak,
         models: models, gallery: gallery
       });

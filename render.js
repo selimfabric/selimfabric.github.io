@@ -41,7 +41,7 @@
       var p = byCode(k); if (!p) return "";
       var a = (A0 + (A1 - A0) * i / (n - 1)).toFixed(1);
       return '<a class="sw" href="#' + slug(p.collection) + '" style="--i:' + i + ';--a:' + a + 'deg" aria-label="' + esc(tr(p.collection) + " · " + p.code) + '">' +
-        '<img src="img/kartela/' + k + '.webp' + V + '" width="560" height="560" alt="' + esc(title(p) + " " + p.code) + '"' + (i > n - 4 ? "" : ' loading="lazy"') + '>' +
+        '<img src="img/kartela/' + k + '.webp' + V + '" width="560" height="560" alt="' + esc(title(p) + " " + p.code) + '"' + (i > n - 4 ? ' fetchpriority="high"' : ' loading="lazy"') + '>' +
         '<span class="sw__code">' + esc(tr(p.code)) + "</span></a>";
     }).join("");
     var kartela = '<svg class="ring ring--back" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/></svg>' +
@@ -67,7 +67,7 @@
           var p = byCode(k);
           return '<li class="hang" tabindex="0" data-k="' + i + '" data-idx="' + P.indexOf(p) + '" style="--i:' + i + ";--n:" + hang.length + '"><img loading="lazy" src="img/aski/' + esc(k) + '.webp' + V + '" alt="' + esc(title(p) + " " + k) + '"><span class="hang__code">' + esc(tr(k)) + "</span></li>";
         }).join("") + '</ul></div><div class="rack__dots" role="group">' +
-        hang.map(function (k, i) { var p = byCode(k); return '<button type="button" data-k="' + i + '" aria-label="' + esc(k) + '"><img loading="lazy" src="' + esc(p.swirl || p.kapak) + '" alt=""></button>'; }).join("") + "</div>";
+        hang.map(function (k, i) { var p = byCode(k); return '<button type="button" data-k="' + i + '" aria-label="' + esc(k) + '"><img loading="lazy" src="' + esc(p.t2) + '" alt=""></button>'; }).join("") + "</div>";
     }
     var rack = hang.length ? '<aside class="rack__info" id="rack-info">' + rackInfo(0) + "</aside>" + rackStage() : "";
     var heroRack = hang.length ? '<div class="rack rack--hero" id="hrack">' + rackStage() + "</div>" : "";
@@ -77,7 +77,7 @@
       return '<p class="rack__ser">' + esc(tr(p.collection)) + '</p><b class="rack__code">' + esc(tr(p.code)) + '</b><p class="rack__name">' + esc(title(p)) + "</p>" +
         '<p class="rack__lab">' + esc(L.rackCol) + " · " + esc(L.n(g.items.length)) + '</p><div class="rack__sw">' +
         g.items.slice(0, 15).map(function (q) {
-          return '<button type="button" class="' + (q === p ? "on" : "") + '" data-idx="' + P.indexOf(q) + '" title="' + esc(tr(q.code)) + '"><img loading="lazy" src="' + esc(q.swirl || q.kapak) + '" alt="' + esc(tr(q.code)) + '"><span>' + esc(tr(q.code)) + "</span></button>";
+          return '<button type="button" class="' + (q === p ? "on" : "") + '" data-idx="' + P.indexOf(q) + '" title="' + esc(tr(q.code)) + '"><img loading="lazy" src="' + esc(q.t2) + '" alt="' + esc(tr(q.code)) + '"><span>' + esc(tr(q.code)) + "</span></button>";
         }).join("") + '</div><button type="button" class="btn btn--ink rack__open" data-idx="' + P.indexOf(p) + '">' + esc(L.rackOpen) + "</button>";
     }
 
@@ -94,7 +94,7 @@
       var p = byCode(x[0]); if (!p || !p.models[x[1] - 1]) return "";
       return '<li class="pick" tabindex="0" data-idx="' + P.indexOf(p) + '" data-g="' + (x[1] - 1) + '"><figure class="pick__img"><img loading="lazy" src="' + esc(p.models[x[1] - 1]) +
         '" width="800" height="1000" alt="' + esc(L.look + ": " + title(p) + " " + tr(p.code)) + '"></figure>' +
-        '<div class="pick__tag"><span class="pick__sw"><img loading="lazy" src="' + esc(p.swirl || p.kapak) + '" alt=""></span><span><b>' + esc(tr(p.code)) +
+        '<div class="pick__tag"><span class="pick__sw"><img loading="lazy" src="' + esc(p.t2) + '" alt=""></span><span><b>' + esc(tr(p.code)) +
         "</b><small>" + esc(title(p)) + "</small></span></div></li>";
     }).join("\n");
 
