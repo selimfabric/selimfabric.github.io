@@ -137,7 +137,7 @@
     var us = $("sh-use"); us.textContent = p.use ? L().use + tr(p.use) : ""; us.hidden = !p.use;
     $("sh-order").href = R.wa(S.whatsapp, R.orderMsg(p));
     var dl = $("sh-dl"); dl.href = "img/share/" + encodeURIComponent(p.code) + ".jpg"; dl.setAttribute("download", "SELIM-" + p.code + ".jpg");
-    setP(p.code);
+    setP(p.code); prepShare(p.code);
   }
   function open(i, g) { show(i, g); sheet.hidden = false; document.body.style.overflow = "hidden"; document.querySelector(".sheet__x").focus(); }
   function close() { sheet.hidden = true; document.body.style.overflow = ""; setP(null); }
@@ -155,9 +155,18 @@
     var el = $("toast"); el.textContent = t; el.hidden = false; el.classList.add("on");
     clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); setTimeout(function () { el.hidden = true; }, 300); }, 2200);
   }
+  // Paylaş: telefonda FOTOĞRAFIN KENDİSİ gider (kodlu kart; karşı taraf kaydedebilir), açıklama yalnız ürün linki.
+  // Dosya, pencere açılınca önceden indirilir → paylaşım tıklamayla hemen başlar (Safari bekleme kabul etmez).
+  var shareFile = {};
+  function prepShare(code) {
+    if (shareFile[code] || !window.fetch || !window.File) return;
+    fetch("img/share/" + encodeURIComponent(code) + ".jpg").then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+      if (b) shareFile[code] = new File([b], "SELIM-" + code + ".jpg", { type: "image/jpeg" });
+    }).catch(function () {});
+  }
   $("sh-share").onclick = function () {
-    var p = P[cur], url = shareUrl(p.code);
-    // yalnız link: önizleme kartı (fotoğraf + kod) yeterli, altta tekrar eden metin olmasın (kullanıcı 02.12)
+    var p = P[cur], url = shareUrl(p.code), f = shareFile[p.code];
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: url }).catch(function () {}); return; }
     if (navigator.share) { navigator.share({ url: url }).catch(function () {}); return; }
     var done = function () { toast(L().copied); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt(L().share, url); });
