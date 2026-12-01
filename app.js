@@ -128,7 +128,7 @@
     var thb = th.querySelectorAll("button");
     function mark(k) { dots.forEach(function (d, i) { d.className = i === k ? "on" : ""; }); thb.forEach(function (b, i) { b.className = i === k ? "on" : ""; }); }
     gal.addEventListener("scroll", function () { mark(Math.round(gal.scrollLeft / gal.clientWidth)); }, { passive: true });
-    thb.forEach(function (b) { b.onclick = function () { gal.scrollTo({ left: gal.clientWidth * +b.dataset.g, behavior: "smooth" }); }; });
+    thb.forEach(function (b) { b.onclick = function () { mark(+b.dataset.g); gal.scrollTo({ left: gal.clientWidth * +b.dataset.g, behavior: "smooth" }); }; });
     if (g) requestAnimationFrame(function () { gal.scrollLeft = gal.clientWidth * g; mark(g); });
     $("sh-col").textContent = tr(p.collection) + (p.desc ? " · " + tr(p.desc) : "");
     $("sh-title").textContent = R.title(p);
@@ -136,9 +136,31 @@
     var sp = $("sh-spec"); sp.textContent = tr(p.spec || ""); sp.hidden = !p.spec;
     var us = $("sh-use"); us.textContent = p.use ? L().use + tr(p.use) : ""; us.hidden = !p.use;
     $("sh-order").href = R.wa(S.whatsapp, R.orderMsg(p));
+    setP(p.code);
   }
   function open(i, g) { show(i, g); sheet.hidden = false; document.body.style.overflow = "hidden"; document.querySelector(".sheet__x").focus(); }
-  function close() { sheet.hidden = true; document.body.style.overflow = ""; }
+  function close() { sheet.hidden = true; document.body.style.overflow = ""; setP(null); }
+
+  /* ---------- ürün linki: adres çubuğu ?p=KOD; paylaşım = /p/KOD/ (önizleme kartlı statik sayfa) ---------- */
+  function setP(code) {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (code) q.set("p", code); else q.delete("p");
+      var s = q.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+    } catch (e) {}
+  }
+  function shareUrl(code) { return location.origin + location.pathname.replace(/[^/]*$/, "") + "p/" + encodeURIComponent(code) + "/"; }
+  function toast(t) {
+    var el = $("toast"); el.textContent = t; el.hidden = false; el.classList.add("on");
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); setTimeout(function () { el.hidden = true; }, 300); }, 2200);
+  }
+  $("sh-share").onclick = function () {
+    var p = P[cur], url = shareUrl(p.code), text = tr(p.code) + " — " + R.title(p) + ". " + L().shareTail;
+    if (navigator.share) { navigator.share({ title: tr(p.code) + " · SELIM Fabric", text: text, url: url }).catch(function () {}); return; }
+    var done = function () { toast(L().copied); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt(L().share, url); });
+    else prompt(L().share, url);
+  };
   function pick(e) {
     if (e.target.closest(".card__go")) return;
     var c = e.target.closest(".card, .pick, .chip, .strip"); if (c) open(+c.dataset.idx, +(c.dataset.g || 0));
@@ -155,6 +177,11 @@
   each("[data-close]", function (b) { b.addEventListener("click", close); });
   $("sh-prev").onclick = function () { show(cur - 1); };
   $("sh-next").onclick = function () { show(cur + 1); };
+  // link ile gelindiyse (?p=KOD) ürünü aç
+  (function () {
+    var k = new URLSearchParams(location.search).get("p"); if (!k) return;
+    for (var i = 0; i < P.length; i++) if (P[i].code.toLowerCase() === k.toLowerCase()) { open(i); break; }
+  })();
   document.addEventListener("keydown", function (e) {
     if (sheet.hidden) return;
     if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
