@@ -111,14 +111,14 @@
       return r;
     })() + "</svg>";
     // Tek cetvel + her çizgili aileden bir şerit (aynı ölçek): aile içindeki bütün kodlarda çizgi aralığı aynı
-    var REP = { "55A": "55A-2", "55B": "55B-12" };
-    var rows = Object.keys(OL).map(function (a) {
+    var REP = { "55A": "55A-16", "55B": "55B-8", "63": "63-13", "64": "64-6" };   // çizgileri en düz çekilmiş kodlar
+    var rows = groups.map(function (y) { return y.big; }).filter(function (a) { return OL[a]; }).map(function (a) {
       var o = OL[a], g = null; groups.forEach(function (y) { if (y.big === a) g = y; });
       if (!g || !o.codes.length) return "";
       var k = o.codes.indexOf(REP[a]) >= 0 ? REP[a] : o.codes[0], p = byCode(k); if (!p) return "";
       return '<li class="strip" tabindex="0" data-idx="' + P.indexOf(p) + '"><span class="strip__lab"><b>' + esc(a) + "</b><small>" + esc(tr(g.desc || g.sname)) + "</small></span>" +
         '<span class="strip__img"><img loading="lazy" src="img/olcek/' + esc(k) + '.webp" width="1000" height="120" alt="' + esc(title(p) + " " + k) + '"></span>' +
-        '<span class="strip__mm">' + esc(L.step) + " " + String(o.mm).replace(".", L.dec) + " " + esc(L.mm) + "</span></li>";
+        '<span class="strip__mm">' + esc(L.step) + " " + String(o.mm).replace(".", L.dec) + " " + esc(L.mm) + (o.est ? '<small>' + esc(L.est) + "</small>" : "") + "</span></li>";
     }).join("");
     var scale = rows ? '<div class="scale__board"><div class="scale__head"><span></span>' + ruler + '<span class="scale__unit">' + esc(L.cm) + '</span></div><ol class="scale__list">' + rows + "</ol></div>" : "";
 

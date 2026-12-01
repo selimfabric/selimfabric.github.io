@@ -379,7 +379,8 @@ svg { width: 20px; height: 20px; flex: none; }
 .strip__img::before { content: ""; position: absolute; left: 0; top: -16px; bottom: 0; border-left: 1px dashed rgba(15, 30, 43, .35); }
 .strip__img img { width: 100%; height: auto; display: block; filter: drop-shadow(0 3px 4px rgba(15, 30, 43, .2)); transition: transform .3s var(--ease); }
 .strip:hover .strip__img img { transform: translateY(-2px); }
-.strip__mm { justify-self: start; padding: 5px 12px; border-radius: 999px; background: #fff; font-weight: 500; font-size: 14px; white-space: nowrap; }
+.strip__mm { justify-self: start; display: flex; flex-direction: column; align-items: flex-start; padding: 5px 12px; border-radius: 14px; background: #fff; font-weight: 500; font-size: 14px; white-space: nowrap; }
+.strip__mm small { color: var(--muted); font-weight: 400; font-size: 11.5px; }
 @media (max-width: 640px) {
   .pal, .scale { padding-top: 64px; }
   .pal__body { padding: 22px 14px 26px; border-radius: 16px; margin-inline: -4px; }
