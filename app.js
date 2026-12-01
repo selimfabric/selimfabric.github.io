@@ -24,7 +24,8 @@
     $("coll").innerHTML = R.coll;
     $("pal-tabs").innerHTML = R.palTabs; $("pal").innerHTML = R.pal;
     $("scale").innerHTML = R.scale;
-    $("rack").innerHTML = R.rack; rackSel(0); rackObs();
+    $("rack").innerHTML = R.rack; $("hrack-wrap").innerHTML = R.heroRack;
+    rackSel($("rack"), 0); rackSel($("hrack"), 3); rackObs($("rack"));
     $("cats").innerHTML = R.cats;
     $("picks").innerHTML = R.picks;
     $("tabs").innerHTML = R.tabs;
@@ -70,25 +71,42 @@
     });
   });
 
-  /* ---------- askı ---------- */
-  function rackSel(i) {
-    var r = $("rack"); if (!r.querySelector(".hang")) return;
-    each("#rack .hang", function (h) { h.classList.toggle("on", +h.dataset.k === i); });
-    each("#rack .rack__dots button", function (b) { b.classList.toggle("on", +b.dataset.k === i); });
-    r.style.setProperty("--sel", i);
-    var info = $("rack-info"); if (info) info.innerHTML = R.rackInfo(i);
+  /* ---------- askı (bölüm + hero) ---------- */
+  function rackSel(r, i) {
+    if (!r || !r.querySelector(".hang")) return;
+    r.querySelectorAll(".hang").forEach(function (h) { h.classList.toggle("on", +h.dataset.k === i); });
+    r.querySelectorAll(".rack__dots button").forEach(function (b) { b.classList.toggle("on", +b.dataset.k === i); });
+    var info = r.querySelector(".rack__info"); if (info) info.innerHTML = R.rackInfo(i);
   }
-  function rackObs() {
-    var r = $("rack");
+  function rackObs(r) {
+    if (!r) return;
     if (!("IntersectionObserver" in window)) { r.classList.add("is-in"); return; }
     new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { r.classList.add("is-in"); o.disconnect(); } }); }, { threshold: .25 }).observe(r);
   }
-  $("rack").addEventListener("mouseover", function (e) { var t = e.target.closest("[data-k]"); if (t) rackSel(+t.dataset.k); });
-  $("rack").addEventListener("focusin", function (e) { var t = e.target.closest("[data-k]"); if (t) rackSel(+t.dataset.k); });
-  $("rack").addEventListener("click", function (e) {
-    var k = e.target.closest(".rack__dots [data-k]"); if (k) { rackSel(+k.dataset.k); return; }
-    var t = e.target.closest(".hang, .rack__sw [data-idx], .rack__open"); if (t) open(+t.dataset.idx);
-  });
+  function rackEvents(holder) {
+    holder.addEventListener("mouseover", function (e) { var t = e.target.closest("[data-k]"); if (t) rackSel(t.closest(".rack"), +t.dataset.k); });
+    holder.addEventListener("focusin", function (e) { var t = e.target.closest("[data-k]"); if (t) rackSel(t.closest(".rack"), +t.dataset.k); });
+    holder.addEventListener("click", function (e) {
+      var k = e.target.closest(".rack__dots [data-k]"); if (k) { rackSel(k.closest(".rack"), +k.dataset.k); return; }
+      var t = e.target.closest(".hang, .rack__sw [data-idx], .rack__open"); if (t) open(+t.dataset.idx);
+    });
+  }
+  rackEvents($("rack")); rackEvents($("hrack-wrap"));
+
+  /* ---------- hero slaytları: kendiliğinden döner, üzerine gelince durur ---------- */
+  var slides = $("slides"), sDots = $("slide-dots"), sCur = 0, sTimer = null;
+  function slide(n) {
+    var all = slides.querySelectorAll(".slide"); sCur = (n + all.length) % all.length;
+    all.forEach(function (s, i) { s.classList.toggle("is-on", i === sCur); });
+    sDots.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i === sCur); });
+    var hr = $("hrack");
+    if (hr) { hr.classList.remove("is-in"); if (sCur === 1) { void hr.offsetWidth; hr.classList.add("is-in"); } }
+  }
+  function play() { clearInterval(sTimer); sTimer = setInterval(function () { slide(sCur + 1); }, 6500); }
+  sDots.addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) { slide(+b.dataset.s); play(); } });
+  slides.addEventListener("mouseenter", function () { clearInterval(sTimer); });
+  slides.addEventListener("mouseleave", play);
+  if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(play, 2500);
 
   /* ---------- hero: kartela intro bitince hafif salınım; parmakla/fareyle dokununca numune öne çıkar ---------- */
   var k = $("kartela");

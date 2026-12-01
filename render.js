@@ -58,13 +58,17 @@
 
     /* ---- askı: raf sağdan gelir; gömleğe / renk dairesine gelince öne çıkar, sağda serinin renkleri ve kodları ---- */
     var hang = ASKI.filter(function (k) { return byCode(k) && (!c.MEDIA || !c.MEDIA.aski || c.MEDIA.aski.indexOf(k) >= 0); });
-    var rack = hang.length ? '<div class="rack__stage"><span class="rack__bar" aria-hidden="true"></span><ul class="rack__items">' +
-      hang.map(function (k, i) {
-        var p = byCode(k);
-        return '<li class="hang" tabindex="0" data-k="' + i + '" data-idx="' + P.indexOf(p) + '" style="--i:' + i + ";--n:" + hang.length + '"><img loading="lazy" src="img/aski/' + esc(k) + '.webp" alt="' + esc(title(p) + " " + k) + '"></li>';
-      }).join("") + '</ul></div><div class="rack__dots" role="group">' +
-      hang.map(function (k, i) { var p = byCode(k); return '<button type="button" data-k="' + i + '" aria-label="' + esc(k) + '"><img loading="lazy" src="' + esc(p.swirl || p.kapak) + '" alt=""></button>'; }).join("") +
-      '</div><aside class="rack__info" id="rack-info">' + rackInfo(0) + "</aside>" : "";
+    // ray: solda direk, sağda duvara girer (ekran kenarından taşar) — zemin sayfayla aynı, kart yok
+    function rackStage() {
+      return '<div class="rack__stage"><span class="rack__bar" aria-hidden="true"><i class="rack__post"></i><i class="rack__cap"></i></span><ul class="rack__items">' +
+        hang.map(function (k, i) {
+          var p = byCode(k);
+          return '<li class="hang" tabindex="0" data-k="' + i + '" data-idx="' + P.indexOf(p) + '" style="--i:' + i + ";--n:" + hang.length + '"><img loading="lazy" src="img/aski/' + esc(k) + '.webp" alt="' + esc(title(p) + " " + k) + '"><span class="hang__code">' + esc(tr(k)) + "</span></li>";
+        }).join("") + '</ul></div><div class="rack__dots" role="group">' +
+        hang.map(function (k, i) { var p = byCode(k); return '<button type="button" data-k="' + i + '" aria-label="' + esc(k) + '"><img loading="lazy" src="' + esc(p.swirl || p.kapak) + '" alt=""></button>'; }).join("") + "</div>";
+    }
+    var rack = hang.length ? '<aside class="rack__info" id="rack-info">' + rackInfo(0) + "</aside>" + rackStage() : "";
+    var heroRack = hang.length ? '<div class="rack rack--hero" id="hrack">' + rackStage() + "</div>" : "";
     function rackInfo(i) {
       var p = byCode(hang[i]); if (!p) return "";
       var g = null; groups.forEach(function (y) { if (y.name === p.collection) g = y; });
@@ -154,7 +158,7 @@
       '<a href="' + esc(S.card2gis || S.map2gis) + '" target="_blank" rel="noopener" title="' + esc(S.address) + '">' + ico("pin") + "<span>" + esc(L.addr) + "</span></a>"
     ].join("\n      ");
 
-    return { rack: rack, rackInfo: rackInfo, groups: groups, title: title, orderMsg: orderMsg, slug: slug, wa: wa, esc: esc, palette: palette, palTabs: palTabs, pal: palette(palK), scale: scale,
+    return { rack: rack, heroRack: heroRack, rackInfo: rackInfo, groups: groups, title: title, orderMsg: orderMsg, slug: slug, wa: wa, esc: esc, palette: palette, palTabs: palTabs, pal: palette(palK), scale: scale,
       kartela: kartela, coll: coll, cats: cats, picks: picks, tabs: tabs, sections: sections, foot: foot };
   };
 })(typeof window !== "undefined" ? window : this);
