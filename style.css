@@ -338,7 +338,7 @@ svg { width: 20px; height: 20px; flex: none; }
 .rackwrap { padding: 96px 0 24px; overflow: hidden; }
 .rack { position: relative; display: grid; grid-template-columns: 320px minmax(0, 1fr); grid-template-areas: "info stage" "info dots"; column-gap: 48px; }
 /* ölçüler sahne genişliğine göre (cqw): gömlek genişliği → gömlek boyu → boru çapı (gerçek oran: 25 mm boru / ~75 cm gömlek ≈ %2,8)
-   kanca iç halkası görsel boyunun ≈ %1,9'unda → boru merkezi oraya oturur */
+   kanca iç halkası boruya, borunun GÖRÜNEN üst kenarında oturur (en üst %15 beyaz yansıma) → boru merkezi görsel boyunun %1,47'si */
 .rack__stage { grid-area: stage; position: relative; container-type: inline-size; --hw: 28cqw; --pad: 9cqw;
   --ih: calc(var(--hw) / .68); --rod: calc(var(--ih) * .028); --ry: calc(var(--rod) * 2.6 + 8px); height: calc(var(--ry) + var(--ih) + 16px); }
 .rail { position: absolute; z-index: 0; left: 0; right: 0; top: calc(var(--ry) - var(--rod) * 2.27); height: calc(var(--rod) * 4.54); display: flex; pointer-events: none; }
@@ -347,9 +347,9 @@ svg { width: 20px; height: 20px; flex: none; }
 .rail__r { background-image: url(img/ray/sag.webp); }
 .rail__m { flex: 1; background: url(img/ray/orta.webp) 0 0 / auto 100% repeat-x; }
 .rack__items { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
-.hang { position: absolute; top: calc(var(--ry) - var(--ih) * .019); width: var(--hw); height: var(--ih); cursor: pointer;
+.hang { position: absolute; top: calc(var(--ry) - var(--ih) * .0147); width: var(--hw); height: var(--ih); cursor: pointer;
   left: calc(var(--pad) + var(--i) * (100cqw - 2 * var(--pad) - var(--hw)) / (var(--n) - 1));
-  z-index: calc(var(--i) + 1); transform-origin: 50% 1.9%; transition: transform .5s var(--ease), filter .4s, opacity .4s; }
+  z-index: calc(var(--i) + 1); transform-origin: 50% 1.5%; transition: transform .5s var(--ease), filter .4s, opacity .4s; }
 .hang img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; filter: drop-shadow(-8px 14px 14px rgba(15, 30, 43, .18)); pointer-events: none; }
 .hang.on { z-index: 40; transform: scale(1.035); }
 .hang__code { position: absolute; left: 50%; top: 17%; translate: -50% 0; padding: 3px 11px; border-radius: 999px; background: rgba(255, 255, 255, .95); font: 500 18px var(--cond);
@@ -379,7 +379,7 @@ svg { width: 20px; height: 20px; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
   .rack .hang { opacity: 0; translate: 60vw 0; transition: transform .5s var(--ease), filter .4s, opacity .6s, translate 1s var(--ease); transition-delay: 0s, 0s, calc(.2s + var(--i) * 80ms), calc(.2s + var(--i) * 80ms); }
   .rack.is-in .hang { opacity: 1; translate: 0 0; }
-  .rack.is-in .hang.on img { animation: sway 2.6s ease-in-out 2 alternate; transform-origin: 50% 1.9%; }
+  .rack.is-in .hang.on img { animation: sway 2.6s ease-in-out 2 alternate; transform-origin: 50% 1.5%; }
 }
 
 /* ---------- hero slaytları ---------- */
