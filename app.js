@@ -136,6 +136,7 @@
     var sp = $("sh-spec"); sp.textContent = tr(p.spec || ""); sp.hidden = !p.spec;
     var us = $("sh-use"); us.textContent = p.use ? L().use + tr(p.use) : ""; us.hidden = !p.use;
     $("sh-order").href = R.wa(S.whatsapp, R.orderMsg(p));
+    var dl = $("sh-dl"); dl.href = "img/share/" + encodeURIComponent(p.code) + ".jpg"; dl.setAttribute("download", "SELIM-" + p.code + ".jpg");
     setP(p.code);
   }
   function open(i, g) { show(i, g); sheet.hidden = false; document.body.style.overflow = "hidden"; document.querySelector(".sheet__x").focus(); }
@@ -155,8 +156,9 @@
     clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); setTimeout(function () { el.hidden = true; }, 300); }, 2200);
   }
   $("sh-share").onclick = function () {
-    var p = P[cur], url = shareUrl(p.code), text = tr(p.code) + " — " + R.title(p) + ". " + L().shareTail;
-    if (navigator.share) { navigator.share({ title: tr(p.code) + " · SELIM Fabric", text: text, url: url }).catch(function () {}); return; }
+    var p = P[cur], url = shareUrl(p.code);
+    // yalnız link: önizleme kartı (fotoğraf + kod) yeterli, altta tekrar eden metin olmasın (kullanıcı 02.12)
+    if (navigator.share) { navigator.share({ url: url }).catch(function () {}); return; }
     var done = function () { toast(L().copied); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt(L().share, url); });
     else prompt(L().share, url);
