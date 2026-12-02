@@ -45,12 +45,23 @@ window.SHOP = {
     { collection: "Полоска 64", fam: "64", name: "Полоска", spec: "", use: "рубашки", items: [
       ["64-1", ""], ["64-2", ""], ["64-5", ""], ["64-6", ""], ["64-6A", ""], ["64-7", ""], ["64-9", ""], ["64-12", ""], ["64-13", ""], ["64-14", ""], ["64-15", ""], ["64-16", ""], ["64-20", ""]
     ]},
+    // 02.12: yeni stüdyo serileri — ürünler stüdyodan kendiliğinden gelir (yalnız kapak fotoğrafı); renk adı ve kumaş adı etiketten girilene kadar boş
+    { collection: "Полоска 053B", fam: "053B", name: "Полоска", spec: "", use: "", items: [] },
+    { collection: "Полоска 57", fam: "57", name: "Полоска", spec: "", use: "", items: [] },
+    { collection: "Полоска 60A", fam: "60A", name: "Полоска", spec: "", use: "", items: [] },
+    { collection: "Полоска 66", fam: "66", name: "Полоска", spec: "", use: "", items: [] },
+    { collection: "Полоска 67", fam: "67", name: "Полоска", spec: "", use: "", items: [] },
     { collection: "Х/Б стрейч T/C K", fam: "K", name: "Х/Б стрейч", spec: SPEC_K, use: "рубашки, в т.ч. школьные", items: [
       ["K-01", "чёрный"], ["K-4", "ярко-синий"], ["K-6", "сиреневый"], ["K-10", "фиолетовый"],
       ["K-12", "бирюзовый"], ["K-14", "тёмно-зелёный"], ["K-24", "фисташковый"], ["K-38", "ярко-зелёный"], ["K-39", "тёмно-синий"],
       ["K-42", ""], ["K-44", ""], ["K-46", "коньячный"], ["K-50", "малиновый"],
       ["K-52", "сине-фиолетовый"], ["K-53", "жёлтый"]
     ]},
+    { collection: "Однотонная A", fam: "A", name: "Однотонная", spec: "", use: "", items: [] },
+    { collection: "Однотонная B", fam: "B", name: "Однотонная", spec: "", use: "", items: [] },
+    { collection: "Однотонная E", fam: "E", name: "Однотонная", spec: "", use: "", items: [] },
+    { collection: "Однотонная F", fam: "F", name: "Однотонная", spec: "", use: "", items: [] },
+    { collection: "Однотонная G", fam: "G", name: "Однотонная", spec: "", use: "", items: [] },
     { collection: "Х/Б полоска 58", name: "Х/Б полоска", spec: SPEC_58, use: "рубашки", items: [
       ["58-28", "тёмно-синяя полоска"], ["58-25", "бордовая полоска"],
       ["58-23", "оливковая полоска"], ["58-16", "серо-голубая полоска"]
@@ -58,16 +69,16 @@ window.SHOP = {
     { collection: "Х/Б полоска 59", name: "Х/Б полоска", spec: SPEC_58, use: "рубашки", items: [
       ["59-13", ""]
     ]},
-    { collection: "Х/Б полоска 61B", name: "Х/Б полоска", spec: "ширина ~150 см", use: "рубашки", items: [
+    { collection: "Х/Б полоска 61B", fam: "61B", name: "Х/Б полоска", spec: "ширина ~150 см", use: "рубашки", items: [
       ["61B-2", ""], ["61B-3", "голубая полоска"], ["61B-4", "синяя полоска"], ["61B-5", "серая полоска"],
       ["61B-6", "жёлтая полоска"], ["61B-8", "бежевая полоска"], ["61B-9", ""], ["61B-10", ""],
       ["61B-11", ""], ["61B-12", ""], ["61B-13", "коричневая полоска"], ["61B-14", ""],
       ["61B-15", ""], ["61B-16", ""], ["61B-17", "чёрно-белая полоска"], ["61B-18", ""]
     ]},
-    { collection: "Лён Х/Б полоска 68", name: "Лён Х/Б полоска", spec: SPEC_LEN, use: "рубашки", items: [
+    { collection: "Лён Х/Б полоска 68", fam: "68", name: "Лён Х/Б полоска", spec: SPEC_LEN, use: "рубашки", items: [
       ["68-1", ""], ["68-2", ""], ["68-5", ""], ["68-7", ""], ["68-10", ""], ["68-13", ""], ["68-15", ""]
     ]},
-    { collection: "Лён Х/Б полоска 69", name: "Лён Х/Б полоска", spec: SPEC_LEN, use: "рубашки", items: [
+    { collection: "Лён Х/Б полоска 69", fam: "69", name: "Лён Х/Б полоска", spec: SPEC_LEN, use: "рубашки", items: [
       ["69-1", ""], ["69-2", "бежевая полоска"], ["69-3", ""], ["69-5", ""], ["69-7", ""], ["69-10", ""], ["69-13", ""]
     ]},
     { collection: "Х/Б Cotton полоска P127", name: "Х/Б Cotton полоска, стёганая", spec: "ширина ~150 см", use: "", items: [
@@ -102,9 +113,10 @@ window.SHOP = {
   window.PICKS = [["55A-1", 1], ["55B-3", 2], ["K-4", 1], ["64-12", 1], ["58-28", 2], ["69-2", 1], ["K-08", 1], ["61B-4", 2]];   // 1 = podyum/stüdyo, 2 = tesettür (01.12)
 
   var M = window.MEDIA || { models: {}, swirl: [], studyo: {} };
-  var STUDYO = {};   // stüdyoda kapak + makro çekilmiş kodlar (yeni çekim her zaman eskisinin yerine geçer)
-  Object.keys(M.studyo || {}).forEach(function (f) { M.studyo[f].forEach(function (k) { STUDYO[k] = 1; }); });
-  function num(k) { var m = /-0*(\d+)/.exec(k); return m ? +m[1] : 0; }
+  var STUDYO = {};   // makro fotoğrafı olan stüdyo kodları (02.12'den beri çoğu üründe yalnız kapak var)
+  if (M.makro) M.makro.forEach(function (k) { STUDYO[k] = 1; });
+  else Object.keys(M.studyo || {}).forEach(function (f) { M.studyo[f].forEach(function (k) { STUDYO[k] = 1; }); });
+  function num(k) { var m = /[-+]0*(\d+)/.exec(k); return m ? +m[1] : 0; }   // A+9 da sayılır
 
   var out = [], n = 0;
   SERIES.forEach(function (s) {
