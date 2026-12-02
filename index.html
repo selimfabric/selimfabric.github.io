@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@500;600&family=Golos+Text:wght@400;500;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=143b4619">
+  <link rel="stylesheet" href="style.css?v=15df98f7">
 </head>
 <body>
   <a class="skip" href="#katalog">К каталогу</a>
@@ -233,7 +233,14 @@
         <a class="sheet__dl" id="sh-dl" href="#" download><svg viewBox="0 0 24 24"><use href="#dl"/></svg><span data-i18n="dl">Скачать фото с кодом</span></a>
         <div class="sheet__bar">
           <a class="sheet__order" id="sh-order" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#wa"/></svg><span data-i18n="order">Заказать в WhatsApp</span></a>
-          <button class="sheet__share" id="sh-share" type="button"><svg viewBox="0 0 24 24"><use href="#share"/></svg><span data-i18n="share">Поделиться</span></button>
+          <button class="sheet__share" id="sh-share" type="button" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><use href="#share"/></svg><span data-i18n="share">Поделиться</span></button>
+          <div class="shmenu" id="sh-menu" role="menu" hidden>
+            <p class="shmenu__h" data-i18n="shH">Что отправить?</p>
+            <button type="button" role="menuitem" data-kind="k"><span class="shmenu__img" id="shm-k"></span><span data-i18n="shK">Ткань с кодом</span></button>
+            <button type="button" role="menuitem" data-kind="m"><span class="shmenu__img" id="shm-m"></span><span data-i18n="shM">Модель с кодом</span></button>
+            <button type="button" role="menuitem" data-kind="b"><span class="shmenu__img shmenu__img--b" id="shm-b"></span><span data-i18n="shB">Ткань и модель</span></button>
+            <button type="button" role="menuitem" data-kind="l"><span class="shmenu__img shmenu__img--ico"><svg viewBox="0 0 24 24"><use href="#link"/></svg></span><span data-i18n="shL">Только ссылка</span></button>
+          </div>
         </div>
         <div class="sheet__nav"><button id="sh-prev" aria-label="Предыдущая ткань"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="sh-next" aria-label="Следующая ткань"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
       </div>
@@ -245,15 +252,16 @@
     <symbol id="tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
     <symbol id="ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2Zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4C3.9 15 3.9 14.7 3.9 12s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1Z"/></symbol>
     <symbol id="dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
     <symbol id="share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></symbol>
     <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".35" stop-color="#a7adb3"/><stop offset=".6" stop-color="#eef0f1"/><stop offset="1" stop-color="#6d747b"/></linearGradient>
   </svg>
 
-  <script src="media.js?v=143b4619"></script>
-  <script src="products.js?v=143b4619"></script>
-  <script src="i18n.js?v=143b4619"></script>
-  <script src="render.js?v=143b4619"></script>
-  <script src="app.js?v=143b4619"></script>
+  <script src="media.js?v=15df98f7"></script>
+  <script src="products.js?v=15df98f7"></script>
+  <script src="i18n.js?v=15df98f7"></script>
+  <script src="render.js?v=15df98f7"></script>
+  <script src="app.js?v=15df98f7"></script>
 </body>
 </html>

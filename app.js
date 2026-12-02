@@ -141,10 +141,10 @@
     var us = $("sh-use"); us.textContent = p.use ? L().use + tr(p.use) : ""; us.hidden = !p.use;
     $("sh-order").href = R.wa(S.whatsapp, R.orderMsg(p));
     var dl = $("sh-dl"); dl.href = "img/share/" + encodeURIComponent(p.code) + ".jpg"; dl.setAttribute("download", "SELIM-" + p.code + ".jpg");
-    setP(p.code); prepShare(p.code);
+    setP(p.code); menu(false);
   }
   function open(i, g) { show(i, g); sheet.hidden = false; document.body.style.overflow = "hidden"; document.querySelector(".sheet__x").focus(); }
-  function close() { sheet.hidden = true; document.body.style.overflow = ""; setP(null); }
+  function close() { menu(false); sheet.hidden = true; document.body.style.overflow = ""; setP(null); }
 
   /* ---------- ürün linki: ürün açıkken adres çubuğu kısa ürün adresi /KOD (önizlemeli statik sayfa → kopyalanan link de
      fotoğraf + kod gösterir); kapanınca ana adres. Aynı klasörde kaldığı için göreli dosya yolları bozulmaz. ---------- */
@@ -161,23 +161,58 @@
     var el = $("toast"); el.textContent = t; el.hidden = false; el.classList.add("on");
     clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); setTimeout(function () { el.hidden = true; }, 300); }, 2200);
   }
-  // Paylaş: telefonda FOTOĞRAFIN KENDİSİ gider (kodlu kart; karşı taraf kaydedebilir), açıklama yalnız ürün linki.
-  // Dosya, pencere açılınca önceden indirilir → paylaşım tıklamayla hemen başlar (Safari bekleme kabul etmez).
-  var shareFile = {};
-  function prepShare(code) {
-    if (shareFile[code] || !window.fetch || !window.File) return;
-    fetch("img/share/" + encodeURIComponent(code) + ".jpg").then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
-      if (b) shareFile[code] = new File([b], "SELIM-" + code + ".jpg", { type: "image/jpeg" });
-    }).catch(function () {});
+  /* Paylaş (kullanıcı 02.12): ne gideceği seçilir — yalnız kumaş+kod / yalnız model+kod / ikisi birlikte / yalnız link.
+     Görsel seçilince YALNIZ fotoğraf gider (link eklenmez → karşıda tek resim). Dosyalar menü açılınca indirilir; Safari paylaşımı
+     tıklamanın içinde ister, o yüzden dosyası hazır olmayan seçenek kısa bir an «bekliyor» görünür. Dosya paylaşımı olmayan
+     tarayıcıda (masaüstü) fotoğraf indirilir, link panoya kopyalanır. */
+  var shareFile = {}, KIND = { k: "img/share/k/", m: "img/share/m/", b: "img/share/" };
+  function canFiles() { return !!(navigator.canShare && window.File && window.fetch); }
+  function shKey(kind, code) { return kind + ":" + code; }
+  function shSrc(kind, code) { return KIND[kind] + encodeURIComponent(code) + ".jpg"; }
+  function shName(kind, code) { return "SELIM-" + code + (kind === "k" ? "-tkan" : kind === "m" ? "-model" : "") + ".jpg"; }
+  function menu(on) {
+    var m = $("sh-menu"), btn = $("sh-share"); if (!m) return;
+    if (!on) { m.hidden = true; btn.setAttribute("aria-expanded", "false"); return; }
+    var p = P[cur], hasM = !!(p.models && p.models.length);
+    $("shm-k").style.backgroundImage = "url(" + p.t2 + ")";
+    $("shm-m").style.backgroundImage = hasM ? "url(" + p.models[0] + ")" : "";
+    $("shm-b").style.backgroundImage = hasM ? "url(" + p.models[0] + "), url(" + p.t2 + ")" : "";
+    m.querySelectorAll("[data-kind]").forEach(function (b) {
+      var k = b.dataset.kind; b.hidden = (k === "m" || k === "b") && !hasM;
+      if (k === "l" || b.hidden || !canFiles()) { b.classList.remove("is-wait"); return; }
+      var key = shKey(k, p.code);
+      if (shareFile[key]) { b.classList.remove("is-wait"); return; }
+      b.classList.add("is-wait");
+      fetch(shSrc(k, p.code)).then(function (r) { return r.ok ? r.blob() : null; }).then(function (bl) {
+        if (bl) shareFile[key] = new File([bl], shName(k, p.code), { type: "image/jpeg" });
+      }).catch(function () {}).then(function () { if (P[cur].code === p.code) b.classList.remove("is-wait"); });
+    });
+    m.hidden = false; btn.setAttribute("aria-expanded", "true");
   }
-  $("sh-share").onclick = function () {
-    var p = P[cur], url = shareUrl(p.code), f = shareFile[p.code];
-    if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: url }).catch(function () {}); return; }
+  function shareLink(url) {
     if (navigator.share) { navigator.share({ url: url }).catch(function () {}); return; }
     var done = function () { toast(L().copied); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt(L().share, url); });
     else prompt(L().share, url);
-  };
+  }
+  function saveImg(kind, code) {
+    var a = document.createElement("a"); a.href = shSrc(kind, code); a.download = shName(kind, code);
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("sh-share").onclick = function (e) { e.stopPropagation(); menu($("sh-menu").hidden); };
+  $("sh-menu").addEventListener("click", function (e) {
+    e.stopPropagation();
+    var b = e.target.closest("[data-kind]"); if (!b || b.classList.contains("is-wait")) return;
+    var p = P[cur], k = b.dataset.kind; menu(false);
+    if (k === "l") { shareLink(shareUrl(p.code)); return; }
+    var f = shareFile[shKey(k, p.code)];
+    if (f && canFiles() && navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f] }).catch(function (er) { if (er && er.name !== "AbortError") saveImg(k, p.code); });
+      return;
+    }
+    saveImg(k, p.code);
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest("#sh-menu")) menu(false); });
   function pick(e) {
     if (e.target.closest(".card__go")) return;
     var c = e.target.closest(".card, .pick, .chip, .strip"); if (c) open(+c.dataset.idx, +(c.dataset.g || 0));
@@ -201,6 +236,7 @@
   })();
   document.addEventListener("keydown", function (e) {
     if (sheet.hidden) return;
-    if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
+    if (e.key === "Escape") { if (!$("sh-menu").hidden) { menu(false); $("sh-share").focus(); } else close(); return; }
+    if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
   });
 })();
