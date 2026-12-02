@@ -77,6 +77,7 @@
     <image:image><image:loc>https://selimfabric.github.io/img/K-12-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/K-14-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/K-15-makro.webp</image:loc></image:image>
+    <image:image><image:loc>https://selimfabric.github.io/img/K-017-makro.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/K-24.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/K-38.webp</image:loc></image:image>
     <image:image><image:loc>https://selimfabric.github.io/img/K-39.webp</image:loc></image:image>
@@ -600,6 +601,11 @@
     <loc>https://selimfabric.github.io/K-15</loc>
     <lastmod>2026-12-02</lastmod>
     <image:image><image:loc>https://selimfabric.github.io/img/share/K-15.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://selimfabric.github.io/K-017</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://selimfabric.github.io/img/share/K-017.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://selimfabric.github.io/K-24</loc>

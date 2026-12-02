@@ -318,9 +318,13 @@ svg { width: 20px; height: 20px; flex: none; }
   .card__go { width: 34px; height: 34px; margin-top: 22px; }
   .card__go svg { width: 16px; height: 16px; }
   .shop { padding-top: 60px; }
-  .shop__in { border-radius: 18px; }
+  /* telefonda dükkân kartı kenardan kenara ve altbilgiyle tek koyu blok (kullanıcı 02.12: yanlarda beyaz boşluk, kopuk köşeler vardı) */
+  .shop .wrap { width: 100%; }
+  .shop__in { border-radius: 22px 22px 0 0; }
   .shop__txt { padding: 32px 20px 36px; }
-  .foot { margin-top: 0; padding-bottom: 110px; }
+  .foot { margin-top: 0; padding: 0 0 96px; }
+  .foot .wrap { width: calc(100% - 40px); }
+  .foot__in { border-top: 1px solid rgba(255, 255, 255, .14); padding-top: 32px; }
   .foot__in { grid-template-columns: 1fr; gap: 22px; }
   .fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; width: 58px; height: 58px; border-radius: 50%; background: var(--wa); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 24px -8px rgba(15, 30, 43, .55); }
   .fab svg { width: 28px; height: 28px; }
