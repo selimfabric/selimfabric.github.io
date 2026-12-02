@@ -37,7 +37,7 @@
   function applyLang() {
     document.documentElement.lang = lang;
     document.title = L().title;
-    each("[data-i18n]", function (e) { var v = L()[e.getAttribute("data-i18n")]; if (typeof v === "string") e.textContent = v; });
+    each("[data-i18n]", function (e) { var key = e.getAttribute("data-i18n"); if (!hoverable() && L()[key + "T"]) key += "T"; var v = L()[key]; if (typeof v === "string") e.textContent = v; });   // …T = dokunmatik ekran metni
     each("[data-wa]", function (a) { a.href = R.wa(S.whatsapp, L().hello); a.target = "_blank"; a.rel = "noopener"; });
     each("[data-map]", function (a) { a.href = S.card2gis || S.map2gis; });
     each("[data-lang]", function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
@@ -87,11 +87,21 @@
     if (!("IntersectionObserver" in window)) { r.classList.add("is-in"); return; }
     new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { r.classList.add("is-in"); o.disconnect(); } }); }, { threshold: .25 }).observe(r);
   }
+  function hoverable() { return !!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches); }
   function rackEvents(holder) {
     holder.addEventListener("mouseover", function (e) { var t = e.target.closest("[data-k]"); if (t) rackSel(t.closest(".rack"), +t.dataset.k); });
     holder.addEventListener("focusin", function (e) { var t = e.target.closest("[data-k]"); if (t) rackSel(t.closest(".rack"), +t.dataset.k); });
+    // dokunmatik ekran (kullanıcı 02.12): hover yok → gömleğe dokununca SEÇİLİR (bilgi/kod görünür); kod etiketine dokununca ürün açılır.
+    // Seçim durumu pointerdown'da okunur (dokunuşta tarayıcı click'ten önce mouseover da gönderir).
+    var was = null;
+    holder.addEventListener("pointerdown", function (e) { var h = e.target.closest(".hang"); was = h && h.classList.contains("on") ? h : null; });
     holder.addEventListener("click", function (e) {
       var k = e.target.closest(".rack__dots [data-k]"); if (k) { rackSel(k.closest(".rack"), +k.dataset.k); return; }
+      var h = e.target.closest(".hang");
+      if (h && !hoverable()) {
+        if (e.target.closest(".hang__code") && was === h) open(+h.dataset.idx); else rackSel(h.closest(".rack"), +h.dataset.k);
+        return;
+      }
       var t = e.target.closest(".hang, .rack__sw [data-idx], .rack__open"); if (t) open(+t.dataset.idx);
     });
   }
@@ -111,6 +121,7 @@
   sDots.addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) { slide(+b.dataset.s); play(); } });
   slides.addEventListener("mouseenter", function () { clearInterval(sTimer); });
   slides.addEventListener("mouseleave", play);
+  slides.addEventListener("touchstart", function () { clearInterval(sTimer); }, { passive: true });   // dokunmatikte askıyla oynarken slayt kaymasın
   if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(play, 2500);
 
   /* ---------- hero: kartela intro bitince hafif salınım; parmakla/fareyle dokununca numune öne çıkar ---------- */

@@ -408,6 +408,12 @@ svg { width: 20px; height: 20px; flex: none; }
 .hang__code { position: absolute; left: 50%; top: 17%; translate: -50% 0; padding: 3px 11px; border-radius: 999px; background: rgba(255, 255, 255, .95); font: 500 18px var(--cond);
   box-shadow: 0 4px 12px -6px rgba(15, 30, 43, .5); opacity: 0; transition: opacity .3s; pointer-events: none; }
 .hang.on .hang__code { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  /* dokunmatik: seçili gömleğin kodu «aç» düğmesi gibi görünür (dokununca ürün açılır) */
+  .hang__code { display: inline-flex; align-items: center; gap: 4px; padding: 9px 13px 9px 15px; background: var(--ink); color: #fff; box-shadow: 0 6px 16px -6px rgba(15, 30, 43, .5); }
+  .hang__code::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 2px 2px 0 0; rotate: 45deg; margin-left: 2px; }
+  .hang.on .hang__code { pointer-events: auto; cursor: pointer; }
+}
 .rack:has(.hang.on) .hang:not(.on) { filter: saturate(.85) brightness(.98); }
 .rack__dots { grid-area: dots; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
 .rack__dots button { width: 46px; height: 46px; padding: 0; border-radius: 50%; overflow: hidden; border: 2px solid #fff; background: var(--paper-2); cursor: pointer;
