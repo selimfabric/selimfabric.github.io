@@ -146,15 +146,17 @@
   function open(i, g) { show(i, g); sheet.hidden = false; document.body.style.overflow = "hidden"; document.querySelector(".sheet__x").focus(); }
   function close() { sheet.hidden = true; document.body.style.overflow = ""; setP(null); }
 
-  /* ---------- ürün linki: adres çubuğu ?p=KOD; paylaşım = /p/KOD/ (önizleme kartlı statik sayfa) ---------- */
+  /* ---------- ürün linki: ürün açıkken adres çubuğu kısa ürün adresi /KOD (önizlemeli statik sayfa → kopyalanan link de
+     fotoğraf + kod gösterir); kapanınca ana adres. Aynı klasörde kaldığı için göreli dosya yolları bozulmaz. ---------- */
+  var ROOT = location.pathname.replace(/[^/]*$/, "");
   function setP(code) {
     try {
-      var q = new URLSearchParams(location.search);
-      if (code) q.set("p", code); else q.delete("p");
-      var s = q.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+      var q = new URLSearchParams(location.search); q.delete("p");
+      var s = q.toString();
+      history.replaceState(null, "", ROOT + (code ? encodeURIComponent(code) : "") + (s ? "?" + s : "") + (code ? "" : location.hash));
     } catch (e) {}
   }
-  function shareUrl(code) { return location.origin + location.pathname.replace(/[^/]*$/, "") + "p/" + encodeURIComponent(code) + "/"; }
+  function shareUrl(code) { return location.origin + ROOT + encodeURIComponent(code); }
   function toast(t) {
     var el = $("toast"); el.textContent = t; el.hidden = false; el.classList.add("on");
     clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); setTimeout(function () { el.hidden = true; }, 300); }, 2200);
