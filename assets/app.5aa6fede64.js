@@ -176,7 +176,7 @@ window.SHOP = {
       collH: "Коллекции", collP: "Серии тканей в студии — нажмите, чтобы открыть цвета серии", m3: "Каталог", m4: "Контакты",
       code: "Код", dl: "Скачать фото с кодом", share: "Поделиться", copied: "Ссылка скопирована", shH: "Что отправить?", shK: "Ткань с кодом", shM: "Модель с кодом", shB: "Ткань и модель", shL: "Только ссылка", shareTail: "Ткани оптом · SELIM Fabric, Бишкек", order: "Заказать в WhatsApp", order0: "Написать в WhatsApp", cta: "Смотреть каталог",
       addr: "Ала-Тоо (Мадина), блок А, A1/2-22 С", addrFull: "Рынок Ала-Тоо (бывш. Мадина), блок А, A1/2-22 С, Бишкек",
-      orderAria: "Заказать в WhatsApp", note: "Только оптом, рулонами (~100 м)", use: "Для: ",
+      orderAria: "Заказать в WhatsApp", note: "Только оптом, рулонами (~100 м)", refNote: "Фото на моделях — для примера: из‑за света и съёмки цвет и ширина полоски могут отличаться. Ткань вживую — в нашем магазине на рынке Ала‑Тоо.", use: "Для: ",
       hello: "Здравствуйте! Пишу с сайта.",
       msg: function (t, code, n) { return "Здравствуйте! Ткань оптом: " + t + ", код " + code + " (№" + n + "). Рулонов: "; },
       title: "Ткани оптом в Бишкеке: Х/Б полоска, лён, стрейч T/C — рынок Ала-Тоо (Мадина) | SELIM Fabric",
@@ -201,7 +201,7 @@ window.SHOP = {
       collH: "Collections", collP: "Our fabric series in the studio — tap to open the colours of a series", m3: "Catalogue", m4: "Contacts",
       code: "Code", dl: "Download photo with code", share: "Share", copied: "Link copied", shH: "What to send?", shK: "Fabric with code", shM: "Model with code", shB: "Fabric and model", shL: "Link only", shareTail: "Wholesale fabrics · SELIM Fabric, Bishkek", order: "Order on WhatsApp", order0: "Message us on WhatsApp", cta: "View catalogue",
       addr: "Ala-Too Market, Block A, A1/2-22 C", addrFull: "Ala-Too Market (former Madina), Block A, A1/2-22 C, Bishkek",
-      orderAria: "Order on WhatsApp", note: "Wholesale only, by the roll (~100 m)", use: "For: ",
+      orderAria: "Order on WhatsApp", note: "Wholesale only, by the roll (~100 m)", refNote: "Model photos are for reference: light and shooting can change the colour and stripe width. See the real fabric in our shop at Ala-Too Market.", use: "For: ",
       hello: "Hello! I'm writing from your website.",
       msg: function (t, code, n) { return "Hello! Wholesale fabric: " + t + ", code " + code + " (No. " + n + "). Rolls: "; },
       title: "Wholesale fabrics in Bishkek: cotton stripe, linen, stretch T/C — Ala-Too Market | SELIM Fabric",
@@ -615,6 +615,7 @@ window.SHOP = {
     $("sh-code").textContent = tr(p.code);
     var sp = $("sh-spec"); sp.textContent = tr(p.spec || ""); sp.hidden = !p.spec;
     var us = $("sh-use"); us.textContent = p.use ? L().use + tr(p.use) : ""; us.hidden = !p.use;
+    $("sh-ref").hidden = !(p.models && p.models.length);   // model görselleri örnek amaçlı (kullanıcı 03.12)
     $("sh-order").href = R.wa(S.whatsapp, R.orderMsg(p));
     var dl = $("sh-dl"); dl.href = "img/share/" + encodeURIComponent(p.code) + ".jpg"; dl.setAttribute("download", "SELIM-" + p.code + ".jpg");
     setP(p.code); menu(false);
