@@ -3,7 +3,7 @@
   function ruN(k, one, few, many) { var a = k % 10, b = k % 100; return k + " " + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? few : many); }
   root.UI = {
     ru: {
-      write: "Связаться", m1: "Серии", m2: "Образы", m5: "Коллекции", cta2: "Серии тканей", m8: "Размер полоски", all: "Все", allSeries: "Все серии", allCat: "Весь каталог", tSerii: "Серии тканей — полоска, однотонные, стрейч T/C | SELIM Fabric", tKatalog: "Каталог тканей оптом | SELIM Fabric", tPalitra: "Палитра цветов | SELIM Fabric", tRazmer: "Размер полоски | SELIM Fabric", tSeries: " — ткани оптом в Бишкеке | SELIM Fabric",
+      write: "Связаться", m1: "Серии", m2: "Образы", m5: "Коллекции", cta2: "Серии тканей", m8: "Размер полоски", all: "Все", allSeries: "Все серии", allCat: "Весь каталог", allPal: "Вся палитра", moreScale: "Подробнее", catMiniP: "Подборка тканей в одной гамме — нажмите, чтобы увидеть ткань и код", tSerii: "Серии тканей — полоска, однотонные, стрейч T/C | SELIM Fabric", tKatalog: "Каталог тканей оптом | SELIM Fabric", tPalitra: "Палитра цветов | SELIM Fabric", tRazmer: "Размер полоски | SELIM Fabric", tSeries: " — ткани оптом в Бишкеке | SELIM Fabric",
       heroNote: "Бишкек · рынок Ала-Тоо · отправка в KG, KZ, UZ, RU",
       palH: "Палитра", palP: "Все цвета серии сразу — нажмите на цвет, чтобы открыть ткань", m6: "Палитра",
       scaleH: "Размер полоски", scaleP: "Одна линейка — все серии полоски в одном масштабе. 55A и 55B измерены линейкой на нашей съёмке.", step: "шаг ≈", mm: "мм", cm: "см", dec: ",", est: "оценка",
@@ -24,10 +24,11 @@
       s1: "Выберите ткань и запомните код", s2: "Напишите код в WhatsApp", s3: "Отправим рулоны в KG, KZ, UZ, RU",
       route: "Маршрут в 2GIS", qr: "Наведите камеру телефона — откроется WhatsApp", hours: "Ежедневно 09:00–18:00",
       n: function (k) { return ruN(k, "цвет", "цвета", "цветов"); },
+      nOf: function (k, all) { return k + " из " + all + " цветов"; },
       looks: function (k) { return ruN(k, "образ", "образа", "образов"); }
     },
     en: {
-      write: "Contact", m1: "Series", m2: "Looks", m5: "Collections", cta2: "Fabric series", m8: "Stripe size", all: "All", allSeries: "All series", allCat: "Full catalogue", tSerii: "Fabric series — stripes, plains, stretch T/C | SELIM Fabric", tKatalog: "Wholesale fabric catalogue | SELIM Fabric", tPalitra: "Colour palette | SELIM Fabric", tRazmer: "Stripe size | SELIM Fabric", tSeries: " — wholesale fabrics in Bishkek | SELIM Fabric",
+      write: "Contact", m1: "Series", m2: "Looks", m5: "Collections", cta2: "Fabric series", m8: "Stripe size", all: "All", allSeries: "All series", allCat: "Full catalogue", allPal: "Full palette", moreScale: "Learn more", catMiniP: "A colour-matched selection — tap to see the fabric and its code", tSerii: "Fabric series — stripes, plains, stretch T/C | SELIM Fabric", tKatalog: "Wholesale fabric catalogue | SELIM Fabric", tPalitra: "Colour palette | SELIM Fabric", tRazmer: "Stripe size | SELIM Fabric", tSeries: " — wholesale fabrics in Bishkek | SELIM Fabric",
       heroNote: "Bishkek · Ala-Too Market · shipping to KG, KZ, UZ, RU",
       palH: "Palette", palP: "Every colour of a series at once — tap a colour to open the fabric", m6: "Palette",
       scaleH: "Stripe size", scaleP: "One ruler — every stripe series at the same scale. 55A and 55B measured with a ruler in our studio shots.", step: "repeat ≈", mm: "mm", cm: "cm", dec: ".", est: "estimate",
@@ -48,6 +49,7 @@
       s1: "Pick a fabric and note its code", s2: "Send the code on WhatsApp", s3: "We ship rolls to KG, KZ, UZ, RU",
       route: "Route in 2GIS", qr: "Point your phone camera — WhatsApp opens", hours: "Daily 09:00–18:00",
       n: function (k) { return k + (k === 1 ? " colour" : " colours"); },
+      nOf: function (k, all) { return k + " of " + all + " colours"; },
       looks: function (k) { return k + (k === 1 ? " look" : " looks"); }
     }
   };

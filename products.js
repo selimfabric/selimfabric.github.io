@@ -111,6 +111,13 @@ window.SHOP = {
 
   // Ana sayfa «Подборка»: [kod, model görseli sırası (1'den)] — img/m/<KOD>-NN.webp (AI model, kumaş dokusu korunarak)
   window.PICKS = [["55A-1", 1], ["55B-3", 2], ["K-4", 1], ["64-12", 1], ["58-28", 2], ["69-2", 1], ["K-08", 1], ["61B-4", 2]];   // 1 = podyum/stüdyo, 2 = tesettür (01.12)
+  // Ana sayfa özetleri (03.12, kullanıcı: «en güzel eşleşen, en uygun renkleri topla; her şey olsun ama çok fazla dökülmesin»):
+  //   sample = katalog özeti (8 kart, «Ткань и образ»dakilerle tekrar yok; üst sıra pastel, alt sıra toprak tonları)
+  //   pal    = palet özeti: K serisinden tayf sırasıyla 10 renk (turuncu → sarı → yeşil → mavi → mor → pembe → kırmızı)
+  window.HOME = {
+    sample: ["55B-12", "55A-7", "55B-20", "63-6", "61B-9", "69-1", "55B-17", "K-46"],
+    pal: ["K-025", "K-08", "K-035", "K-43", "K-19", "K-32", "K-4", "K-10", "K-28", "K-50"]
+  };
 
   var M = window.MEDIA || { models: {}, swirl: [], studyo: {} };
   var STUDYO = {};   // makro fotoğrafı olan stüdyo kodları (02.12'den beri çoğu üründe yalnız kapak var)

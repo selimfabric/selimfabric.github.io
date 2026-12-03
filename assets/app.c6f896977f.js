@@ -116,6 +116,13 @@ window.SHOP = {
 
   // Ana sayfa «Подборка»: [kod, model görseli sırası (1'den)] — img/m/<KOD>-NN.webp (AI model, kumaş dokusu korunarak)
   window.PICKS = [["55A-1", 1], ["55B-3", 2], ["K-4", 1], ["64-12", 1], ["58-28", 2], ["69-2", 1], ["K-08", 1], ["61B-4", 2]];   // 1 = podyum/stüdyo, 2 = tesettür (01.12)
+  // Ana sayfa özetleri (03.12, kullanıcı: «en güzel eşleşen, en uygun renkleri topla; her şey olsun ama çok fazla dökülmesin»):
+  //   sample = katalog özeti (8 kart, «Ткань и образ»dakilerle tekrar yok; üst sıra pastel, alt sıra toprak tonları)
+  //   pal    = palet özeti: K serisinden tayf sırasıyla 10 renk (turuncu → sarı → yeşil → mavi → mor → pembe → kırmızı)
+  window.HOME = {
+    sample: ["55B-12", "55A-7", "55B-20", "63-6", "61B-9", "69-1", "55B-17", "K-46"],
+    pal: ["K-025", "K-08", "K-035", "K-43", "K-19", "K-32", "K-4", "K-10", "K-28", "K-50"]
+  };
 
   var M = window.MEDIA || { models: {}, swirl: [], studyo: {} };
   var STUDYO = {};   // makro fotoğrafı olan stüdyo kodları (02.12'den beri çoğu üründe yalnız kapak var)
@@ -161,7 +168,7 @@ window.SHOP = {
   function ruN(k, one, few, many) { var a = k % 10, b = k % 100; return k + " " + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? few : many); }
   root.UI = {
     ru: {
-      write: "Связаться", m1: "Серии", m2: "Образы", m5: "Коллекции", cta2: "Серии тканей", m8: "Размер полоски", all: "Все", allSeries: "Все серии", allCat: "Весь каталог", tSerii: "Серии тканей — полоска, однотонные, стрейч T/C | SELIM Fabric", tKatalog: "Каталог тканей оптом | SELIM Fabric", tPalitra: "Палитра цветов | SELIM Fabric", tRazmer: "Размер полоски | SELIM Fabric", tSeries: " — ткани оптом в Бишкеке | SELIM Fabric",
+      write: "Связаться", m1: "Серии", m2: "Образы", m5: "Коллекции", cta2: "Серии тканей", m8: "Размер полоски", all: "Все", allSeries: "Все серии", allCat: "Весь каталог", allPal: "Вся палитра", moreScale: "Подробнее", catMiniP: "Подборка тканей в одной гамме — нажмите, чтобы увидеть ткань и код", tSerii: "Серии тканей — полоска, однотонные, стрейч T/C | SELIM Fabric", tKatalog: "Каталог тканей оптом | SELIM Fabric", tPalitra: "Палитра цветов | SELIM Fabric", tRazmer: "Размер полоски | SELIM Fabric", tSeries: " — ткани оптом в Бишкеке | SELIM Fabric",
       heroNote: "Бишкек · рынок Ала-Тоо · отправка в KG, KZ, UZ, RU",
       palH: "Палитра", palP: "Все цвета серии сразу — нажмите на цвет, чтобы открыть ткань", m6: "Палитра",
       scaleH: "Размер полоски", scaleP: "Одна линейка — все серии полоски в одном масштабе. 55A и 55B измерены линейкой на нашей съёмке.", step: "шаг ≈", mm: "мм", cm: "см", dec: ",", est: "оценка",
@@ -182,10 +189,11 @@ window.SHOP = {
       s1: "Выберите ткань и запомните код", s2: "Напишите код в WhatsApp", s3: "Отправим рулоны в KG, KZ, UZ, RU",
       route: "Маршрут в 2GIS", qr: "Наведите камеру телефона — откроется WhatsApp", hours: "Ежедневно 09:00–18:00",
       n: function (k) { return ruN(k, "цвет", "цвета", "цветов"); },
+      nOf: function (k, all) { return k + " из " + all + " цветов"; },
       looks: function (k) { return ruN(k, "образ", "образа", "образов"); }
     },
     en: {
-      write: "Contact", m1: "Series", m2: "Looks", m5: "Collections", cta2: "Fabric series", m8: "Stripe size", all: "All", allSeries: "All series", allCat: "Full catalogue", tSerii: "Fabric series — stripes, plains, stretch T/C | SELIM Fabric", tKatalog: "Wholesale fabric catalogue | SELIM Fabric", tPalitra: "Colour palette | SELIM Fabric", tRazmer: "Stripe size | SELIM Fabric", tSeries: " — wholesale fabrics in Bishkek | SELIM Fabric",
+      write: "Contact", m1: "Series", m2: "Looks", m5: "Collections", cta2: "Fabric series", m8: "Stripe size", all: "All", allSeries: "All series", allCat: "Full catalogue", allPal: "Full palette", moreScale: "Learn more", catMiniP: "A colour-matched selection — tap to see the fabric and its code", tSerii: "Fabric series — stripes, plains, stretch T/C | SELIM Fabric", tKatalog: "Wholesale fabric catalogue | SELIM Fabric", tPalitra: "Colour palette | SELIM Fabric", tRazmer: "Stripe size | SELIM Fabric", tSeries: " — wholesale fabrics in Bishkek | SELIM Fabric",
       heroNote: "Bishkek · Ala-Too Market · shipping to KG, KZ, UZ, RU",
       palH: "Palette", palP: "Every colour of a series at once — tap a colour to open the fabric", m6: "Palette",
       scaleH: "Stripe size", scaleP: "One ruler — every stripe series at the same scale. 55A and 55B measured with a ruler in our studio shots.", step: "repeat ≈", mm: "mm", cm: "cm", dec: ".", est: "estimate",
@@ -206,6 +214,7 @@ window.SHOP = {
       s1: "Pick a fabric and note its code", s2: "Send the code on WhatsApp", s3: "We ship rolls to KG, KZ, UZ, RU",
       route: "Route in 2GIS", qr: "Point your phone camera — WhatsApp opens", hours: "Daily 09:00–18:00",
       n: function (k) { return k + (k === 1 ? " colour" : " colours"); },
+      nOf: function (k, all) { return k + " of " + all + " colours"; },
       looks: function (k) { return k + (k === 1 ? " look" : " looks"); }
     }
   };
@@ -344,8 +353,7 @@ window.SHOP = {
     /* ---- katalog ---- */
     var tabs = '<a href="/katalog" data-id="all">' + esc(L.all || "Все") + "</a>" +
       groups.map(function (g) { return '<a href="' + page(g.big) + '" data-id="' + esc(g.big) + '">' + esc(tr(g.name)) + "</a>"; }).join("");
-    var sections = groups.map(function (g) {
-      var cards = g.items.map(function (p) {
+    function card(p) {
         var t = title(p), alt = t + " " + tr(p.code), k = p.models.length;
         // «Ткань и образ» kartıyla aynı dil: büyük görsel (model varsa model) + köşede yuvarlak kumaş + büyük kod
         return '<li class="card" tabindex="0" data-idx="' + P.indexOf(p) + '"><figure class="card__img"><img loading="lazy" src="' + esc(p.img) + '" alt="' + esc(alt) + '">' +
@@ -353,19 +361,29 @@ window.SHOP = {
           '<div class="card__tag"><span class="card__sw"><img loading="lazy" src="' + esc(p.sw) + '" alt=""></span><span class="card__txt"><b class="card__code">' + esc(tr(p.code)) +
           '</b><small class="card__name">' + esc(t) + "</small></span>" +
           '<a class="card__go" target="_blank" rel="noopener" aria-label="' + esc(L.orderAria + " " + tr(p.code)) + '" href="' + esc(wa(S.whatsapp, orderMsg(p))) + '">' + ico("wa") + "</a></div></li>";
-      }).join("");
+    }
+    var sections = groups.map(function (g) {
+      var cards = g.items.map(card).join("");
       return '<section class="sec" id="' + slug(g.name) + '" data-big="' + esc(g.big) + '"><header class="sec__head"><h3><span class="sec__big">' + esc(g.big) + '</span> <span class="sec__name">' +
         esc(tr(g.sname)) + "</span></h3><p>" + esc(meta(g)) + '</p></header><ul class="grid">' + cards + "</ul></section>";
     }).join("\n");
+
+    // ana sayfa katalog özeti (03.12): her seriden bir kumaş (modeli olan önce), en çok 8
+    function byCode(k) { for (var i = 0; i < P.length; i++) if (P[i].code === k) return P[i]; return null; }
+    var H = c.HOME || {};
+    var sample = '<ul class="grid">' + ((H.sample || []).map(byCode).filter(Boolean).concat(
+      H.sample ? [] : groups.map(function (g) { return g.items.filter(function (p) { return p.models.length; })[0] || g.items[0]; }))).slice(0, 8).map(card).join("") + "</ul>";
 
     /* ---- palitra: serinin bütün renkleri zımba-dişli şeritler hâlinde (renk kartelası) ---- */
     var palTabs = groups.map(function (g, i) {
       return '<button type="button" data-pal="' + i + '"' + (g.big === "K" ? ' class="is-on"' : "") + ">" + esc(g.big) + "</button>";
     }).join("");
-    function palette(gi) {
+    // codes verilirse (ana sayfa) yalnız o renkler, verilen sırayla
+    function palette(gi, codes) {
       var g = groups[gi]; if (!g) return "";
-      return '<p class="pal__title"><b>' + esc(g.big) + "</b> " + esc(tr(g.sname)) + " · " + esc(L.n(g.items.length)) + '</p><ol class="pal__list">' +
-        g.items.map(function (p) {
+      var items = codes ? codes.map(byCode).filter(Boolean) : g.items;
+      return '<p class="pal__title"><b>' + esc(g.big) + "</b> " + esc(tr(g.sname)) + " · " + esc(codes ? L.nOf(items.length, g.items.length) : L.n(g.items.length)) + '</p><ol class="pal__list">' +
+        items.map(function (p) {
           return '<li class="chip" tabindex="0" data-idx="' + P.indexOf(p) + '"><img loading="lazy" src="' + esc(p.chip) + '" width="400" height="80" alt="' + esc(title(p) + " " + tr(p.code)) +
             '"><span><b>' + esc(tr(p.code)) + "</b>" + (p.color ? "<small>" + esc(tr(p.color)) + "</small>" : "") + "</span></li>";
         }).join("") + "</ol>";
@@ -404,7 +422,7 @@ window.SHOP = {
       '<a href="' + esc(S.card2gis || S.map2gis) + '" target="_blank" rel="noopener" title="' + esc(S.address) + '">' + ico("pin") + "<span>" + esc(L.addr) + "</span></a>"
     ].join("\n      ");
 
-    return { page: page, rack: rack, heroRack: heroRack, rackInfo: rackInfo, groups: groups, title: title, orderMsg: orderMsg, slug: slug, wa: wa, esc: esc, palette: palette, palTabs: palTabs, pal: palette(palK), scale: scale,
+    return { palHome: H.pal ? palette(palK, H.pal) : palette(palK), sample: sample, page: page, rack: rack, heroRack: heroRack, rackInfo: rackInfo, groups: groups, title: title, orderMsg: orderMsg, slug: slug, wa: wa, esc: esc, palette: palette, palTabs: palTabs, pal: palette(palK), scale: scale,
       kartela: kartela, coll: coll, cats: cats, picks: picks, tabs: tabs, sections: sections, foot: foot };
   };
 })(typeof window !== "undefined" ? window : this);
@@ -436,15 +454,16 @@ window.SHOP = {
   var PAGE = document.body.dataset.page || "home", PATH = location.pathname;
   function set(id, html) { var e = $(id); if (e) e.innerHTML = html; return e; }
   function build() {
-    R = window.RENDER({ P: P, S: S, PICKS: window.PICKS, MEDIA: window.MEDIA, L: L(), tr: tr });
+    R = window.RENDER({ P: P, S: S, PICKS: window.PICKS, HOME: window.HOME, MEDIA: window.MEDIA, L: L(), tr: tr });
     set("kartela", R.kartela);
-    if (set("pal-tabs", R.palTabs)) set("pal", R.pal);
+    if (set("pal-tabs", R.palTabs)) set("pal", PAGE === "home" ? R.palHome : R.pal);   // ana sayfada seçili 10 renk
     set("scale", R.scale);
     var r = set("rack", R.rack); if (r) { rackSel(r, 0); rackObs(r); }
     if (heroReady) heroRack();
     var c = set("cats", R.cats);
     if (c && c.dataset.feat) { var F = c.dataset.feat.split(","); [].slice.call(c.children).forEach(function (x) { if (F.indexOf(x.dataset.big) < 0) x.remove(); }); }
     set("picks", R.picks);
+    set("sample", R.sample);
     var t = set("tabs", R.tabs), sc = set("sections", R.sections), only = sc && sc.dataset.only;
     if (sc && only) each("#sections > .sec", function (x) { if (x.dataset.big !== only) x.remove(); });
     if (t) {
@@ -646,7 +665,7 @@ window.SHOP = {
     each("#pal-tabs button", function (x) { x.classList.toggle("is-on", x === b); });
     $("pal").innerHTML = R.palette(+b.dataset.pal);
   });
-  ["sections", "picks", "pal", "scale"].forEach(function (id) {
+  ["sections", "sample", "picks", "pal", "scale"].forEach(function (id) {
     if (!$(id)) return;
     $(id).addEventListener("click", pick);
     $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") pick(e); });
