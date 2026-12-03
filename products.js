@@ -42,7 +42,7 @@ window.SHOP = {
     { collection: "Полоска 63", fam: "63", name: "Полоска", spec: "", use: "рубашки", items: [
       ["63-2", ""], ["63-6", ""], ["63-7", ""], ["63-9", ""], ["63-13", ""], ["63-14", ""], ["63-15", ""]
     ]},
-    { collection: "Полоска 64", fam: "64", name: "Полоска", spec: "", use: "рубашки", items: [
+    { collection: "Полоска 64", fam: "64", name: "Полоска", spec: "", use: "брюки, длинные платья, рубашки", items: [   // kullanıcı 03.12 (örnek; ne dikileceğine alıcı karar verir)
       ["64-1", ""], ["64-2", ""], ["64-5", ""], ["64-6", ""], ["64-6A", ""], ["64-7", ""], ["64-9", ""], ["64-12", ""], ["64-13", ""], ["64-14", ""], ["64-15", ""], ["64-16", ""], ["64-20", ""]
     ]},
     // 02.12: yeni stüdyo serileri — ürünler stüdyodan kendiliğinden gelir (yalnız kapak fotoğrafı); renk adı ve kumaş adı etiketten girilene kadar boş

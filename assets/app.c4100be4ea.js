@@ -47,7 +47,7 @@ window.SHOP = {
     { collection: "Полоска 63", fam: "63", name: "Полоска", spec: "", use: "рубашки", items: [
       ["63-2", ""], ["63-6", ""], ["63-7", ""], ["63-9", ""], ["63-13", ""], ["63-14", ""], ["63-15", ""]
     ]},
-    { collection: "Полоска 64", fam: "64", name: "Полоска", spec: "", use: "рубашки", items: [
+    { collection: "Полоска 64", fam: "64", name: "Полоска", spec: "", use: "брюки, длинные платья, рубашки", items: [   // kullanıcı 03.12 (örnek; ne dikileceğine alıcı karar verir)
       ["64-1", ""], ["64-2", ""], ["64-5", ""], ["64-6", ""], ["64-6A", ""], ["64-7", ""], ["64-9", ""], ["64-12", ""], ["64-13", ""], ["64-14", ""], ["64-15", ""], ["64-16", ""], ["64-20", ""]
     ]},
     // 02.12: yeni stüdyo serileri — ürünler stüdyodan kendiliğinden gelir (yalnız kapak fotoğrafı); renk adı ve kumaş adı etiketten girilene kadar boş
@@ -176,7 +176,7 @@ window.SHOP = {
       collH: "Коллекции", collP: "Серии тканей в студии — нажмите, чтобы открыть цвета серии", m3: "Каталог", m4: "Контакты",
       code: "Код", dl: "Скачать фото с кодом", share: "Поделиться", copied: "Ссылка скопирована", shH: "Что отправить?", shK: "Ткань с кодом", shM: "Модель с кодом", shB: "Ткань и модель", shL: "Только ссылка", shareTail: "Ткани оптом · SELIM Fabric, Бишкек", order: "Заказать в WhatsApp", order0: "Написать в WhatsApp", cta: "Смотреть каталог",
       addr: "Ала-Тоо (Мадина), блок А, A1/2-22 С", addrFull: "Рынок Ала-Тоо (бывш. Мадина), блок А, A1/2-22 С, Бишкек",
-      orderAria: "Заказать в WhatsApp", note: "Только оптом, рулонами (~100 м)", refNote: "Фото на моделях — для примера: из‑за света и съёмки цвет и ширина полоски могут отличаться. Ткань вживую — в нашем магазине на рынке Ала‑Тоо.", use: "Для: ",
+      orderAria: "Заказать в WhatsApp", note: "Только оптом, рулонами (~100 м)", refNote: "Фото на моделях — для примера: из‑за света и съёмки цвет и ширина полоски могут отличаться. Ткань вживую — в нашем магазине на рынке Ала‑Тоо.", use: "Например: ", zoom: "Увеличить фото", close: "Закрыть",
       hello: "Здравствуйте! Пишу с сайта.",
       msg: function (t, code, n) { return "Здравствуйте! Ткань оптом: " + t + ", код " + code + " (№" + n + "). Рулонов: "; },
       title: "Ткани оптом в Бишкеке: Х/Б полоска, лён, стрейч T/C — рынок Ала-Тоо (Мадина) | SELIM Fabric",
@@ -201,7 +201,7 @@ window.SHOP = {
       collH: "Collections", collP: "Our fabric series in the studio — tap to open the colours of a series", m3: "Catalogue", m4: "Contacts",
       code: "Code", dl: "Download photo with code", share: "Share", copied: "Link copied", shH: "What to send?", shK: "Fabric with code", shM: "Model with code", shB: "Fabric and model", shL: "Link only", shareTail: "Wholesale fabrics · SELIM Fabric, Bishkek", order: "Order on WhatsApp", order0: "Message us on WhatsApp", cta: "View catalogue",
       addr: "Ala-Too Market, Block A, A1/2-22 C", addrFull: "Ala-Too Market (former Madina), Block A, A1/2-22 C, Bishkek",
-      orderAria: "Order on WhatsApp", note: "Wholesale only, by the roll (~100 m)", refNote: "Model photos are for reference: light and shooting can change the colour and stripe width. See the real fabric in our shop at Ala-Too Market.", use: "For: ",
+      orderAria: "Order on WhatsApp", note: "Wholesale only, by the roll (~100 m)", refNote: "Model photos are for reference: light and shooting can change the colour and stripe width. See the real fabric in our shop at Ala-Too Market.", use: "For example: ", zoom: "Enlarge photo", close: "Close",
       hello: "Hello! I'm writing from your website.",
       msg: function (t, code, n) { return "Hello! Wholesale fabric: " + t + ", code " + code + " (No. " + n + "). Rolls: "; },
       title: "Wholesale fabrics in Bishkek: cotton stripe, linen, stretch T/C — Ala-Too Market | SELIM Fabric",
@@ -243,7 +243,7 @@ window.SHOP = {
     "белая с синей полоской": "white with blue stripe",
     // specs / use
     "ширина ~150 см": "width ~150 cm",
-    "школьная форма, медформа, рубашки": "school uniforms, medical uniforms, shirts", "рубашки": "shirts", "рубашки, в т.ч. школьные": "shirts, incl. school shirts"
+    "школьная форма, медформа, рубашки": "school uniforms, medical uniforms, shirts", "рубашки": "shirts", "брюки, длинные платья, рубашки": "trousers, long dresses, shirts", "рубашки, в т.ч. школьные": "shirts, incl. school shirts"
   };
 })(typeof window !== "undefined" ? window : this);
 ;
@@ -603,7 +603,10 @@ window.SHOP = {
     var media = $("sh-media"), alt = R.title(p) + " " + tr(p.code), pics = p.gallery;
     media.innerHTML = '<div class="gal">' + pics.map(function (src) { return '<img src="' + src + '" alt="' + R.esc(alt) + '">'; }).join("") + "</div>" +
       (pics.length > 1 ? '<div class="gal__dots">' + pics.map(function (_, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + "</div>" : "");
+    media.insertAdjacentHTML("beforeend", '<button class="gal__zoom" type="button" aria-label="' + R.esc(L().zoom) + '"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>');
     var gal = media.querySelector(".gal"), dots = media.querySelectorAll(".gal__dots i"), th = $("sh-thumbs");
+    media.querySelectorAll(".gal img").forEach(function (im, k) { im.addEventListener("click", function () { lbOpen(pics, k); }); });
+    media.querySelector(".gal__zoom").onclick = function () { lbOpen(pics, Math.round(gal.scrollLeft / Math.max(1, gal.clientWidth))); };
     th.innerHTML = pics.length > 1 ? pics.map(function (src, i) { return '<button type="button" data-g="' + i + '"' + (i ? "" : ' class="on"') + '><img src="' + src + '" alt=""></button>'; }).join("") : "";
     var thb = th.querySelectorAll("button");
     function mark(k) { dots.forEach(function (d, i) { d.className = i === k ? "on" : ""; }); thb.forEach(function (b, i) { b.className = i === k ? "on" : ""; }); }
@@ -621,7 +624,7 @@ window.SHOP = {
     setP(p.code); menu(false);
   }
   function open(i, g) { show(i, g); sheet.hidden = false; document.body.style.overflow = "hidden"; document.querySelector(".sheet__x").focus(); }
-  function close() { menu(false); sheet.hidden = true; document.body.style.overflow = ""; setP(null); }
+  function close() { lbClose(); menu(false); sheet.hidden = true; document.body.style.overflow = ""; setP(null); }
 
   /* ---------- ürün linki: ürün açıkken adres çubuğu kısa ürün adresi /KOD (önizlemeli statik sayfa → kopyalanan link de
      fotoğraf + kod gösterir); kapanınca ana adres. Aynı klasörde kaldığı için göreli dosya yolları bozulmaz. ---------- */
@@ -713,8 +716,82 @@ window.SHOP = {
     for (var i = 0; i < P.length; i++) if (P[i].code.toLowerCase() === k.toLowerCase()) { open(i); break; }
   })();
   document.addEventListener("keydown", function (e) {
+    if (!lb.hidden) {
+      if (e.key === "Escape") lbClose(); else if (e.key === "ArrowLeft") lbShow(lbI - 1); else if (e.key === "ArrowRight") lbShow(lbI + 1);
+      return;
+    }
     if (sheet.hidden) return;
     if (e.key === "Escape") { if (!$("sh-menu").hidden) { menu(false); $("sh-share").focus(); } else close(); return; }
     if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
   });
+
+  /* ---------- tam ekran büyütme: tekerlek / iki parmak / çift tıklama ile yakınlaş, yakınken sürükle, oklarla/kaydırarak geç ---------- */
+  var lb = $("lb"), lbImg = $("lb-img"), lbSt = $("lb-stage"), lbList = [], lbI = 0, Z = { s: 1, x: 0, y: 0 };
+  function lbApply(anim) {
+    lbImg.style.transition = anim ? "transform .22s ease" : "none";
+    lbImg.style.transform = "translate(" + Z.x + "px," + Z.y + "px) scale(" + Z.s + ")";
+    lb.classList.toggle("is-zoom", Z.s > 1.01);
+  }
+  function lbShow(i) {
+    if (!lbList.length) return;
+    lbI = (i + lbList.length) % lbList.length; lbImg.src = lbList[lbI]; Z = { s: 1, x: 0, y: 0 }; lbApply(false);
+    $("lb-n").textContent = lbList.length > 1 ? (lbI + 1) + " / " + lbList.length : "";
+    lb.classList.toggle("is-tek", lbList.length < 2);
+  }
+  function lbOpen(list, i) { lbList = list; lb.hidden = false; lbShow(i || 0); lb.querySelector(".lb__x").focus(); }
+  function lbClose() { if (lb.hidden) return; lb.hidden = true; lbImg.removeAttribute("src"); }
+  function pan() {
+    var r = lbSt.getBoundingClientRect(), w = lbImg.offsetWidth * Z.s, h = lbImg.offsetHeight * Z.s;
+    var mx = Math.max(0, (w - r.width) / 2), my = Math.max(0, (h - r.height) / 2);
+    Z.x = Math.max(-mx, Math.min(mx, Z.x)); Z.y = Math.max(-my, Math.min(my, Z.y));
+  }
+  function zoomAt(ns, cx, cy) {   // (cx, cy) ekran noktası yakınlaşırken yerinde kalır
+    ns = Math.max(1, Math.min(5, ns));
+    var r = lbImg.getBoundingClientRect(), ox = cx - (r.left + r.width / 2), oy = cy - (r.top + r.height / 2), k = ns / Z.s;
+    Z.x -= ox * (k - 1); Z.y -= oy * (k - 1); Z.s = ns;
+    if (Z.s <= 1.001) { Z.s = 1; Z.x = 0; Z.y = 0; }
+    pan();
+  }
+  lb.querySelector(".lb__x").onclick = lbClose;
+  lb.querySelector(".lb__prev").onclick = function () { lbShow(lbI - 1); };
+  lb.querySelector(".lb__next").onclick = function () { lbShow(lbI + 1); };
+  lbSt.addEventListener("wheel", function (e) { e.preventDefault(); zoomAt(Z.s * (e.deltaY < 0 ? 1.18 : 1 / 1.18), e.clientX, e.clientY); lbApply(false); }, { passive: false });
+  var ptr = {}, p0 = null, sonDokunma = 0, sonTur = "";
+  lbSt.addEventListener("dblclick", function (e) { if (sonTur === "touch") return; zoomAt(Z.s > 1.01 ? 1 : 2.5, e.clientX, e.clientY); lbApply(true); });
+  lbSt.addEventListener("pointerdown", function (e) {
+    sonTur = e.pointerType; try { lbSt.setPointerCapture(e.pointerId); } catch (er) {} ptr[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(ptr);
+    if (ids.length === 2) {
+      var a = ptr[ids[0]], b = ptr[ids[1]];
+      p0 = { pinch: true, d: Math.hypot(a.x - b.x, a.y - b.y), s: Z.s };
+    } else p0 = { pinch: false, x: e.clientX, y: e.clientY, zx: Z.x, zy: Z.y, t: Date.now() };
+  });
+  lbSt.addEventListener("pointermove", function (e) {
+    if (!ptr[e.pointerId] || !p0) return;
+    ptr[e.pointerId] = { x: e.clientX, y: e.clientY }; var ids = Object.keys(ptr);
+    if (p0.pinch && ids.length === 2) {
+      var a = ptr[ids[0]], b = ptr[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+      zoomAt(p0.s * d / p0.d, (a.x + b.x) / 2, (a.y + b.y) / 2); lbApply(false);
+    } else if (!p0.pinch && Z.s > 1.01) {
+      Z.x = p0.zx + (e.clientX - p0.x); Z.y = p0.zy + (e.clientY - p0.y); pan(); lbApply(false);
+    } else if (!p0.pinch) {
+      lbImg.style.transition = "none"; lbImg.style.transform = "translate(" + (e.clientX - p0.x) + "px,0)";   // kaydırma önizlemesi
+    }
+  });
+  function birak(e) {
+    if (!ptr[e.pointerId]) return;
+    var p = p0; delete ptr[e.pointerId];
+    if (Object.keys(ptr).length) { p0 = null; return; }
+    p0 = null; if (!p || p.pinch) return;
+    var dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (Z.s <= 1.01) {
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { lbShow(lbI + (dx < 0 ? 1 : -1)); return; }
+      lbApply(true);
+    }
+    if (e.pointerType === "touch" && Math.abs(dx) < 12 && Math.abs(dy) < 12) {   // çift dokunma
+      var t = Date.now();
+      if (t - sonDokunma < 320) { zoomAt(Z.s > 1.01 ? 1 : 2.5, e.clientX, e.clientY); lbApply(true); sonDokunma = 0; } else sonDokunma = t;
+    }
+  }
+  lbSt.addEventListener("pointerup", birak); lbSt.addEventListener("pointercancel", birak);
 })();
