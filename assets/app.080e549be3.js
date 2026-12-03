@@ -176,7 +176,7 @@ window.SHOP = {
       collH: "Коллекции", collP: "Серии тканей в студии — нажмите, чтобы открыть цвета серии", m3: "Каталог", m4: "Контакты",
       code: "Код", dl: "Скачать фото с кодом", share: "Поделиться", copied: "Ссылка скопирована", shH: "Что отправить?", shK: "Ткань с кодом", shM: "Модель с кодом", shB: "Ткань и модель", shL: "Только ссылка", shareTail: "Ткани оптом · SELIM Fabric, Бишкек", order: "Заказать в WhatsApp", order0: "Написать в WhatsApp", cta: "Смотреть каталог",
       addr: "Ала-Тоо (Мадина), блок А, A1/2-22 С", addrFull: "Рынок Ала-Тоо (бывш. Мадина), блок А, A1/2-22 С, Бишкек",
-      orderAria: "Заказать в WhatsApp", note: "Только оптом, рулонами (~100 м)", refNote: "Фото на моделях — для примера: из‑за света и съёмки цвет и ширина полоски могут отличаться. Ткань вживую — в нашем магазине на рынке Ала‑Тоо.", use: "Например: ",
+      orderAria: "Заказать в WhatsApp", note: "Только оптом, рулонами (~100 м)", refNote: "Фото на моделях — для примера: из‑за света и съёмки цвет и ширина полоски могут отличаться. Ткань вживую — в нашем магазине на рынке Ала‑Тоо.", use: "Например: ", zvAdd: "В заявку", zvIn: "В заявке", zvTitle: "Заявка", zvSend: "Отправить", zvClear: "Очистить", zvAdded: "Добавлено в заявку", zvRemoved: "Убрано из заявки", zvMsg: function (rows) { return "Здравствуйте! Заявка с сайта — ткани оптом:\n" + rows + "\nРулонов по каждой: "; },
       hello: "Здравствуйте! Пишу с сайта.",
       msg: function (t, code, n) { return "Здравствуйте! Ткань оптом: " + t + ", код " + code + " (№" + n + "). Рулонов: "; },
       title: "Ткани оптом в Бишкеке: Х/Б полоска, лён, стрейч T/C — рынок Ала-Тоо (Мадина) | SELIM Fabric",
@@ -201,7 +201,7 @@ window.SHOP = {
       collH: "Collections", collP: "Our fabric series in the studio — tap to open the colours of a series", m3: "Catalogue", m4: "Contacts",
       code: "Code", dl: "Download photo with code", share: "Share", copied: "Link copied", shH: "What to send?", shK: "Fabric with code", shM: "Model with code", shB: "Fabric and model", shL: "Link only", shareTail: "Wholesale fabrics · SELIM Fabric, Bishkek", order: "Order on WhatsApp", order0: "Message us on WhatsApp", cta: "View catalogue",
       addr: "Ala-Too Market, Block A, A1/2-22 C", addrFull: "Ala-Too Market (former Madina), Block A, A1/2-22 C, Bishkek",
-      orderAria: "Order on WhatsApp", note: "Wholesale only, by the roll (~100 m)", refNote: "Model photos are for reference: light and shooting can change the colour and stripe width. See the real fabric in our shop at Ala-Too Market.", use: "For example: ",
+      orderAria: "Order on WhatsApp", note: "Wholesale only, by the roll (~100 m)", refNote: "Model photos are for reference: light and shooting can change the colour and stripe width. See the real fabric in our shop at Ala-Too Market.", use: "For example: ", zvAdd: "Add to list", zvIn: "In list", zvTitle: "Order list", zvSend: "Send", zvClear: "Clear", zvAdded: "Added to the list", zvRemoved: "Removed from the list", zvMsg: function (rows) { return "Hello! Order list from the website — wholesale fabrics:\n" + rows + "\nRolls of each: "; },
       hello: "Hello! I'm writing from your website.",
       msg: function (t, code, n) { return "Hello! Wholesale fabric: " + t + ", code " + code + " (No. " + n + "). Rolls: "; },
       title: "Wholesale fabrics in Bishkek: cotton stripe, linen, stretch T/C — Ala-Too Market | SELIM Fabric",
@@ -357,7 +357,8 @@ window.SHOP = {
         var t = title(p), alt = t + " " + tr(p.code), k = p.models.length;
         // «Ткань и образ» kartıyla aynı dil: büyük görsel (model varsa model) + köşede yuvarlak kumaş + büyük kod
         return '<li class="card" tabindex="0" data-idx="' + P.indexOf(p) + '"><figure class="card__img"><img loading="lazy" src="' + esc(p.img) + '" alt="' + esc(alt) + '">' +
-          (k ? '<span class="card__k">' + esc(L.looks(k)) + "</span>" : "") + "</figure>" +
+          (k ? '<span class="card__k">' + esc(L.looks(k)) + "</span>" : "") +
+          '<button class="card__add" type="button" data-code="' + esc(p.code) + '" aria-label="' + esc(L.zvAdd + " " + tr(p.code)) + '"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></figure>' +
           '<div class="card__tag"><span class="card__sw"><img loading="lazy" src="' + esc(p.sw) + '" alt=""></span><span class="card__txt"><b class="card__code">' + esc(tr(p.code)) +
           '</b><small class="card__name">' + esc(t) + "</small></span>" +
           '<a class="card__go" target="_blank" rel="noopener" aria-label="' + esc(L.orderAria + " " + tr(p.code)) + '" href="' + esc(wa(S.whatsapp, orderMsg(p))) + '">' + ico("wa") + "</a></div></li>";
@@ -470,6 +471,7 @@ window.SHOP = {
     if (sc && (only || homeCat)) showCat(only || homeCat, !only);
     else if (t) { var all = t.querySelector('[data-id="all"]'); if (all) { all.classList.add("is-on"); all.setAttribute("aria-current", "page"); } }
     document.querySelector(".foot__links").innerHTML = R.foot;
+    zvRender();
     requestAnimationFrame(clipAll);
   }
   // katalog: tek seri göster (seri sayfası ya da ana sayfadaki seçili sekme)
@@ -522,6 +524,47 @@ window.SHOP = {
   // hero askı slaytı (gizli ikinci slayt) ilk açılışta indirilmez; sayfa yüklendikten sonra eklenir
   var heroReady = false;
   function heroRack() { if (set("hrack-wrap", R.heroRack)) rackSel($("hrack"), 3); }
+  /* ---------- sipariş listesi («заявка», kullanıcı 03.12): kumaşları işaretle → hepsini tek WhatsApp mesajında gönder.
+     Liste yalnız bu tarayıcıda saklanır (localStorage); sayfalar arasında kaybolmaz. ---------- */
+  var ZV = [];
+  try { ZV = JSON.parse(localStorage.getItem("zayavka") || "[]").filter(function (k) { return P.some(function (p) { return p.code === k; }); }); } catch (e) { ZV = []; }
+  function zvKaydet() { try { localStorage.setItem("zayavka", JSON.stringify(ZV)); } catch (e) {} }
+  function zvP(k) { for (var i = 0; i < P.length; i++) if (P[i].code === k) return P[i]; return null; }
+  function zvPanel(on) { var pn = $("zv-panel"); if (!pn) return; pn.hidden = !on; $("zv-open").setAttribute("aria-expanded", on ? "true" : "false"); }
+  function zvRender() {
+    var bar = $("zv"); if (!bar || !R) return;
+    bar.hidden = !ZV.length; if (!ZV.length) zvPanel(false);
+    document.body.classList.toggle("has-zv", ZV.length > 0);
+    $("zv-n").textContent = ZV.length;
+    $("zv-codes").textContent = ZV.slice(0, 4).map(tr).join(", ") + (ZV.length > 4 ? " +" + (ZV.length - 4) : "");
+    var rows = ZV.map(function (k, i) { return (i + 1) + ") " + tr(k) + " — " + R.title(zvP(k)); }).join("\n");
+    $("zv-send").href = R.wa(S.whatsapp, L().zvMsg(rows));
+    $("zv-list").innerHTML = ZV.map(function (k) {
+      var p = zvP(k);
+      return '<li><img src="' + p.t2 + '" alt=""><span><b>' + R.esc(tr(k)) + "</b><small>" + R.esc(R.title(p)) + '</small></span><button type="button" data-zv-del="' + R.esc(k) + '" aria-label="' + R.esc(L().zvRemoved + " " + tr(k)) + '">×</button></li>';
+    }).join("");
+    each(".card__add", function (b) { var on = ZV.indexOf(b.dataset.code) >= 0; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    var sa = $("sh-add"), p = typeof cur === "number" ? P[cur] : null;
+    if (sa && p) {
+      var on = ZV.indexOf(p.code) >= 0; sa.classList.toggle("is-on", on); $("sh-add-t").textContent = on ? L().zvIn : L().zvAdd;
+      var s2 = $("sh-add2"); if (s2) { s2.classList.toggle("is-on", on); s2.setAttribute("aria-label", on ? L().zvIn : L().zvAdd); }
+    }
+  }
+  function zvToggle(k) {
+    var i = ZV.indexOf(k); if (i >= 0) ZV.splice(i, 1); else ZV.push(k);
+    zvKaydet(); zvRender(); toast(i >= 0 ? L().zvRemoved : L().zvAdded);
+  }
+  // kart düğmesi kartın kendisini (ürün penceresini) açmasın → yakalama aşamasında ele al
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest(".card__add"); if (a) { e.preventDefault(); e.stopPropagation(); zvToggle(a.dataset.code); return; }
+    var d = e.target.closest("[data-zv-del]"); if (d) { e.stopPropagation(); zvToggle(d.dataset.zvDel); return; }
+    if (!e.target.closest("#zv")) zvPanel(false);
+  }, true);
+  if ($("zv")) {
+    $("zv-open").onclick = function () { zvPanel($("zv-panel").hidden); };
+    $("zv-clear").onclick = function () { ZV = []; zvKaydet(); zvRender(); };
+  }
+
   build();
   applyLang();
   window.addEventListener("load", function () { setTimeout(function () { heroReady = true; heroRack(); }, 400); });
@@ -618,7 +661,7 @@ window.SHOP = {
     $("sh-ref").hidden = !(p.models && p.models.length);   // model görselleri örnek amaçlı (kullanıcı 03.12)
     $("sh-order").href = R.wa(S.whatsapp, R.orderMsg(p));
     var dl = $("sh-dl"); dl.href = "img/share/" + encodeURIComponent(p.code) + ".jpg"; dl.setAttribute("download", "SELIM-" + p.code + ".jpg");
-    setP(p.code); menu(false);
+    setP(p.code); menu(false); zvRender();
   }
   function open(i, g) { show(i, g); sheet.hidden = false; document.body.style.overflow = "hidden"; document.querySelector(".sheet__x").focus(); }
   function close() { menu(false); sheet.hidden = true; document.body.style.overflow = ""; setP(null); }
@@ -705,6 +748,8 @@ window.SHOP = {
     $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") pick(e); });
   });
   each("[data-close]", function (b) { b.addEventListener("click", close); });
+  if ($("sh-add")) $("sh-add").onclick = function () { zvToggle(P[cur].code); };
+  if ($("sh-add2")) $("sh-add2").onclick = function () { zvToggle(P[cur].code); };
   $("sh-prev").onclick = function () { show(cur - 1); };
   $("sh-next").onclick = function () { show(cur + 1); };
   // link ile gelindiyse (?p=KOD) ürünü aç
