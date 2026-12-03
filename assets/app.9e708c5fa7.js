@@ -168,7 +168,7 @@ window.SHOP = {
   function ruN(k, one, few, many) { var a = k % 10, b = k % 100; return k + " " + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? few : many); }
   root.UI = {
     ru: {
-      write: "Связаться", m1: "Серии", m2: "Образы", m5: "Коллекции", cta2: "Серии тканей", m8: "Размер полоски", all: "Все", allSeries: "Все серии", allCat: "Весь каталог", allPal: "Вся палитра", moreScale: "Подробнее", catMiniP: "Подборка тканей в одной гамме — нажмите, чтобы увидеть ткань и код", tSerii: "Серии тканей — полоска, однотонные, стрейч T/C | SELIM Fabric", tKatalog: "Каталог тканей оптом | SELIM Fabric", tPalitra: "Палитра цветов | SELIM Fabric", tRazmer: "Размер полоски | SELIM Fabric", tSeries: " — ткани оптом в Бишкеке | SELIM Fabric",
+      write: "Связаться", m1: "Серии", m2: "Образы", m5: "Коллекции", cta2: "Серии тканей", m8: "Размер полоски", all: "Все", allSeries: "Все серии", allCat: "Весь каталог", allPal: "Вся палитра", seeAll: function (n, b) { return "Вся серия " + b + " (" + n + ")"; }, moreScale: "Подробнее", catMiniP: "Подборка тканей в одной гамме — нажмите, чтобы увидеть ткань и код", tSerii: "Серии тканей — полоска, однотонные, стрейч T/C | SELIM Fabric", tKatalog: "Каталог тканей оптом | SELIM Fabric", tPalitra: "Палитра цветов | SELIM Fabric", tRazmer: "Размер полоски | SELIM Fabric", tSeries: " — ткани оптом в Бишкеке | SELIM Fabric",
       heroNote: "Бишкек · рынок Ала-Тоо · отправка в KG, KZ, UZ, RU",
       palH: "Палитра", palP: "Все цвета серии сразу — нажмите на цвет, чтобы открыть ткань", m6: "Палитра",
       scaleH: "Размер полоски", scaleP: "Одна линейка — все серии полоски в одном масштабе. 55A и 55B измерены линейкой на нашей съёмке.", step: "шаг ≈", mm: "мм", cm: "см", dec: ",", est: "оценка",
@@ -193,7 +193,7 @@ window.SHOP = {
       looks: function (k) { return ruN(k, "образ", "образа", "образов"); }
     },
     en: {
-      write: "Contact", m1: "Series", m2: "Looks", m5: "Collections", cta2: "Fabric series", m8: "Stripe size", all: "All", allSeries: "All series", allCat: "Full catalogue", allPal: "Full palette", moreScale: "Learn more", catMiniP: "A colour-matched selection — tap to see the fabric and its code", tSerii: "Fabric series — stripes, plains, stretch T/C | SELIM Fabric", tKatalog: "Wholesale fabric catalogue | SELIM Fabric", tPalitra: "Colour palette | SELIM Fabric", tRazmer: "Stripe size | SELIM Fabric", tSeries: " — wholesale fabrics in Bishkek | SELIM Fabric",
+      write: "Contact", m1: "Series", m2: "Looks", m5: "Collections", cta2: "Fabric series", m8: "Stripe size", all: "All", allSeries: "All series", allCat: "Full catalogue", allPal: "Full palette", seeAll: function (n, b) { return "Full series " + b + " (" + n + ")"; }, moreScale: "Learn more", catMiniP: "A colour-matched selection — tap to see the fabric and its code", tSerii: "Fabric series — stripes, plains, stretch T/C | SELIM Fabric", tKatalog: "Wholesale fabric catalogue | SELIM Fabric", tPalitra: "Colour palette | SELIM Fabric", tRazmer: "Stripe size | SELIM Fabric", tSeries: " — wholesale fabrics in Bishkek | SELIM Fabric",
       heroNote: "Bishkek · Ala-Too Market · shipping to KG, KZ, UZ, RU",
       palH: "Palette", palP: "Every colour of a series at once — tap a colour to open the fabric", m6: "Palette",
       scaleH: "Stripe size", scaleP: "One ruler — every stripe series at the same scale. 55A and 55B measured with a ruler in our studio shots.", step: "repeat ≈", mm: "mm", cm: "cm", dec: ".", est: "estimate",
@@ -374,9 +374,11 @@ window.SHOP = {
     var sample = '<ul class="grid">' + ((H.sample || []).map(byCode).filter(Boolean).concat(
       H.sample ? [] : groups.map(function (g) { return g.items.filter(function (p) { return p.models.length; })[0] || g.items[0]; }))).slice(0, 8).map(card).join("") + "</ul>";
 
+    // varsayılan palet: 55B (19 renk — bir ailenin tamamı ana sayfada rahat görünür; K 54 renkle çok uzun) (03.12)
+    var palK = -1; groups.forEach(function (g, i) { if (g.big === "55B") palK = i; }); if (palK < 0) groups.forEach(function (g, i) { if (g.big === "K") palK = i; }); if (palK < 0) palK = 0;
     /* ---- palitra: serinin bütün renkleri zımba-dişli şeritler hâlinde (renk kartelası) ---- */
     var palTabs = groups.map(function (g, i) {
-      return '<button type="button" data-pal="' + i + '"' + (g.big === "K" ? ' class="is-on"' : "") + ">" + esc(g.big) + "</button>";
+      return '<button type="button" data-pal="' + i + '"' + (i === palK ? ' class="is-on"' : "") + ">" + esc(g.big) + "</button>";
     }).join("");
     // codes verilirse (ana sayfa) yalnız o renkler, verilen sırayla
     function palette(gi, codes) {
@@ -388,7 +390,7 @@ window.SHOP = {
             '"><span><b>' + esc(tr(p.code)) + "</b>" + (p.color ? "<small>" + esc(tr(p.color)) + "</small>" : "") + "</span></li>";
         }).join("") + "</ol>";
     }
-    var palK = 0; groups.forEach(function (g, i) { if (g.big === "K") palK = i; });
+
 
     /* ---- ölçek: kumaş şeritleri cetvelle aynı ölçekte (cetvelli çekimden ölçülen çizgi aralığı) ---- */
     var OL = (c.MEDIA && c.MEDIA.olcek) || {};
@@ -456,7 +458,7 @@ window.SHOP = {
   function build() {
     R = window.RENDER({ P: P, S: S, PICKS: window.PICKS, HOME: window.HOME, MEDIA: window.MEDIA, L: L(), tr: tr });
     set("kartela", R.kartela);
-    if (set("pal-tabs", R.palTabs)) set("pal", PAGE === "home" ? R.palHome : R.pal);   // ana sayfada seçili 10 renk
+    if (set("pal-tabs", R.palTabs)) set("pal", R.pal);
     set("scale", R.scale);
     var r = set("rack", R.rack); if (r) { rackSel(r, 0); rackObs(r); }
     if (heroReady) heroRack();
@@ -465,13 +467,44 @@ window.SHOP = {
     set("picks", R.picks);
     set("sample", R.sample);
     var t = set("tabs", R.tabs), sc = set("sections", R.sections), only = sc && sc.dataset.only;
-    if (sc && only) each("#sections > .sec", function (x) { if (x.dataset.big !== only) x.remove(); });
-    if (t) {
-      var on = t.querySelector('[data-id="' + (only || "all") + '"]');
-      if (on) { on.classList.add("is-on"); on.setAttribute("aria-current", "page"); requestAnimationFrame(function () { t.scrollLeft = on.offsetLeft - t.clientWidth / 2 + on.clientWidth / 2; }); }
-    }
+    if (sc && (only || homeCat)) showCat(only || homeCat, !only);
+    else if (t) { var all = t.querySelector('[data-id="all"]'); if (all) { all.classList.add("is-on"); all.setAttribute("aria-current", "page"); } }
     document.querySelector(".foot__links").innerHTML = R.foot;
+    requestAnimationFrame(clipAll);
   }
+  // katalog: tek seri göster (seri sayfası ya da ana sayfadaki seçili sekme)
+  var homeCat = ($("sections") && $("sections").dataset.pick) || "";
+  function showCat(big, home) {
+    var sc = $("sections"), t = $("tabs"); if (!sc) return;
+    if (home) { sc.innerHTML = R.sections; }
+    each("#sections > .sec", function (x) { if (x.dataset.big !== big) x.remove(); });
+    if (t) {
+      each("#tabs a", function (a) { a.classList.toggle("is-on", a.dataset.id === big); if (!home && a.dataset.id === big) a.setAttribute("aria-current", "page"); });
+      var on = t.querySelector(".is-on");
+      if (on) requestAnimationFrame(function () { t.scrollTo({ left: on.offsetLeft - t.clientWidth / 2 + on.clientWidth / 2, behavior: home ? "smooth" : "auto" }); });
+    }
+    var more = $("sec-more"), g = R.groups.filter(function (x) { return x.big === big; })[0];
+    if (more && g) { more.href = R.page(big); more.firstChild.textContent = L().seeAll(g.items.length, big); }
+  }
+  // ana sayfada sekmeler sayfayı değiştirmez, seriyi yerinde değiştirir («Все» → /katalog)
+  if (PAGE === "home" && $("tabs")) $("tabs").addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-id]"); if (!a || a.dataset.id === "all") return;
+    e.preventDefault(); homeCat = a.dataset.id; showCat(homeCat, true); clipAll();
+  });
+  /* uzun bölümler ana sayfada ~2,5 sıra: .clip[data-rows] — taşıyorsa alttan solar, altında «Все …» düğmesi görünür */
+  function clipAll() {
+    each(".clip[data-rows]", function (c) {
+      var items = c.querySelectorAll(".cat, .card"); c.style.maxHeight = ""; c.classList.remove("is-clipped");
+      var tops = [], base = c.getBoundingClientRect().top;
+      items.forEach(function (it) { var y = Math.round(it.getBoundingClientRect().top - base); if (tops.indexOf(y) < 0) tops.push(y); });
+      var n = +c.dataset.rows, k = Math.floor(n); if (tops.length <= n) return;
+      tops.sort(function (a, b) { return a - b; });
+      var rowH = tops[1] - tops[0], h = tops[k] + rowH * (n - k);
+      if (tops.length > k + 1 || h < c.scrollHeight) { c.style.maxHeight = Math.round(h) + "px"; c.classList.add("is-clipped"); }
+    });
+  }
+  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(clipAll, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(clipAll);
 
   function applyLang() {
     document.documentElement.lang = lang;
