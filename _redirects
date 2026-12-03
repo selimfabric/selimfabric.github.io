@@ -1,0 +1,3 @@
+# Eski paylaşım linkleri (/p/KOD/) → kısa adres
+/p/:code/ /:code 301
+/p/:code /:code 301
