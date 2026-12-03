@@ -176,7 +176,7 @@ window.SHOP = {
       collH: "Коллекции", collP: "Серии тканей в студии — нажмите, чтобы открыть цвета серии", m3: "Каталог", m4: "Контакты",
       code: "Код", dl: "Скачать фото с кодом", share: "Поделиться", copied: "Ссылка скопирована", shH: "Что отправить?", shK: "Ткань с кодом", shM: "Модель с кодом", shB: "Ткань и модель", shL: "Только ссылка", shareTail: "Ткани оптом · SELIM Fabric, Бишкек", order: "Заказать в WhatsApp", order0: "Написать в WhatsApp", cta: "Смотреть каталог",
       addr: "Ала-Тоо (Мадина), блок А, A1/2-22 С", addrFull: "Рынок Ала-Тоо (бывш. Мадина), блок А, A1/2-22 С, Бишкек",
-      orderAria: "Заказать в WhatsApp", note: "Только оптом, рулонами (~100 м)", refNote: "Фото на моделях — для примера: из‑за света и съёмки цвет и ширина полоски могут отличаться. Ткань вживую — в нашем магазине на рынке Ала‑Тоо.", use: "Например: ", zvAdd: "В заявку", zvIn: "В заявке", zvTitle: "Заявка", zvSend: "Отправить", zvClear: "Очистить", zvAdded: "Добавлено в заявку", zvRemoved: "Убрано из заявки", zvMsg: function (rows) { return "Здравствуйте! Заявка с сайта — ткани оптом:\n" + rows + "\nРулонов по каждой: "; },
+      orderAria: "Заказать в WhatsApp", note: "Только оптом, рулонами (~100 м)", refNote: "Фото на моделях — для примера: из‑за света и съёмки цвет и ширина полоски могут отличаться. Ткань вживую — в нашем магазине на рынке Ала‑Тоо.", use: "Например: ", zvAdd: "В заявку", zvIn: "В заявке", zvTitle: "Заявка", zvSend: "Отправить", zvFoto: "С фото", zvWait: "Фото загружаются — нажмите ещё раз", zvClear: "Очистить", zvAdded: "Добавлено в заявку", zvRemoved: "Убрано из заявки", zvMsg: function (rows) { return "Здравствуйте! Заявка с сайта — ткани оптом:\n" + rows + "\nРулонов по каждой: "; },
       hello: "Здравствуйте! Пишу с сайта.",
       msg: function (t, code, n) { return "Здравствуйте! Ткань оптом: " + t + ", код " + code + " (№" + n + "). Рулонов: "; },
       title: "Ткани оптом в Бишкеке: Х/Б полоска, лён, стрейч T/C — рынок Ала-Тоо (Мадина) | SELIM Fabric",
@@ -201,7 +201,7 @@ window.SHOP = {
       collH: "Collections", collP: "Our fabric series in the studio — tap to open the colours of a series", m3: "Catalogue", m4: "Contacts",
       code: "Code", dl: "Download photo with code", share: "Share", copied: "Link copied", shH: "What to send?", shK: "Fabric with code", shM: "Model with code", shB: "Fabric and model", shL: "Link only", shareTail: "Wholesale fabrics · SELIM Fabric, Bishkek", order: "Order on WhatsApp", order0: "Message us on WhatsApp", cta: "View catalogue",
       addr: "Ala-Too Market, Block A, A1/2-22 C", addrFull: "Ala-Too Market (former Madina), Block A, A1/2-22 C, Bishkek",
-      orderAria: "Order on WhatsApp", note: "Wholesale only, by the roll (~100 m)", refNote: "Model photos are for reference: light and shooting can change the colour and stripe width. See the real fabric in our shop at Ala-Too Market.", use: "For example: ", zvAdd: "Add to list", zvIn: "In list", zvTitle: "Order list", zvSend: "Send", zvClear: "Clear", zvAdded: "Added to the list", zvRemoved: "Removed from the list", zvMsg: function (rows) { return "Hello! Order list from the website — wholesale fabrics:\n" + rows + "\nRolls of each: "; },
+      orderAria: "Order on WhatsApp", note: "Wholesale only, by the roll (~100 m)", refNote: "Model photos are for reference: light and shooting can change the colour and stripe width. See the real fabric in our shop at Ala-Too Market.", use: "For example: ", zvAdd: "Add to list", zvIn: "In list", zvTitle: "Order list", zvSend: "Send", zvFoto: "With photos", zvWait: "Photos are loading — tap again", zvClear: "Clear", zvAdded: "Added to the list", zvRemoved: "Removed from the list", zvMsg: function (rows) { return "Hello! Order list from the website — wholesale fabrics:\n" + rows + "\nRolls of each: "; },
       hello: "Hello! I'm writing from your website.",
       msg: function (t, code, n) { return "Hello! Wholesale fabric: " + t + ", code " + code + " (No. " + n + "). Rolls: "; },
       title: "Wholesale fabrics in Bishkek: cotton stripe, linen, stretch T/C — Ala-Too Market | SELIM Fabric",
@@ -528,6 +528,14 @@ window.SHOP = {
      Liste yalnız bu tarayıcıda saklanır (localStorage); sayfalar arasında kaybolmaz. ---------- */
   var ZV = [];
   try { ZV = JSON.parse(localStorage.getItem("zayavka") || "[]").filter(function (k) { return P.some(function (p) { return p.code === k; }); }); } catch (e) { ZV = []; }
+  // «С фото»: telefonun paylaşım menüsüyle kodlu fotoğraflar (img/share/KOD.jpg) + mesaj. Dosyalar önceden indirilir (Safari bekleme kabul etmez).
+  var zvMetin = "", zvDosya = {};
+  var zvDosyaOlur = (function () { try { return !!(navigator.canShare && window.File && window.fetch && navigator.canShare({ files: [new File(["x"], "a.jpg", { type: "image/jpeg" })] })); } catch (e) { return false; } })();
+  function zvIndir(k) {
+    if (!zvDosyaOlur || zvDosya[k]) return; zvDosya[k] = "…";
+    fetch("img/share/" + encodeURIComponent(k) + ".jpg").then(function (r) { return r.ok ? r.blob() : null; })
+      .then(function (b) { zvDosya[k] = b ? new File([b], "SELIM-" + k + ".jpg", { type: "image/jpeg" }) : null; }).catch(function () { zvDosya[k] = null; });
+  }
   function zvKaydet() { try { localStorage.setItem("zayavka", JSON.stringify(ZV)); } catch (e) {} }
   function zvP(k) { for (var i = 0; i < P.length; i++) if (P[i].code === k) return P[i]; return null; }
   function zvPanel(on) { var pn = $("zv-panel"); if (!pn) return; pn.hidden = !on; $("zv-open").setAttribute("aria-expanded", on ? "true" : "false"); }
@@ -537,8 +545,12 @@ window.SHOP = {
     document.body.classList.toggle("has-zv", ZV.length > 0);
     $("zv-n").textContent = ZV.length;
     $("zv-codes").textContent = ZV.slice(0, 4).map(tr).join(", ") + (ZV.length > 4 ? " +" + (ZV.length - 4) : "");
-    var rows = ZV.map(function (k, i) { return (i + 1) + ") " + tr(k) + " — " + R.title(zvP(k)); }).join("\n");
-    $("zv-send").href = R.wa(S.whatsapp, L().zvMsg(rows));
+    // her satırda ürünün kısa linki → satıcı dokununca kumaşın fotoğrafını görür (wa.me mesajına fotoğraf eklenemiyor)
+    var rows = ZV.map(function (k, i) { return (i + 1) + ") " + tr(k) + " — " + R.title(zvP(k)) + "\n   " + location.origin + "/" + encodeURIComponent(k); }).join("\n");
+    zvMetin = L().zvMsg(rows);
+    $("zv-send").href = R.wa(S.whatsapp, zvMetin);
+    var fb = $("zv-foto"); if (fb) fb.hidden = !zvDosyaOlur;
+    ZV.forEach(zvIndir);
     $("zv-list").innerHTML = ZV.map(function (k) {
       var p = zvP(k);
       return '<li><img src="' + p.t2 + '" alt=""><span><b>' + R.esc(tr(k)) + "</b><small>" + R.esc(R.title(p)) + '</small></span><button type="button" data-zv-del="' + R.esc(k) + '" aria-label="' + R.esc(L().zvRemoved + " " + tr(k)) + '">×</button></li>';
@@ -563,6 +575,13 @@ window.SHOP = {
   if ($("zv")) {
     $("zv-open").onclick = function () { zvPanel($("zv-panel").hidden); };
     $("zv-clear").onclick = function () { ZV = []; zvKaydet(); zvRender(); };
+    $("zv-foto").onclick = function () {
+      var fs = ZV.map(function (k) { return zvDosya[k]; });
+      if (fs.some(function (f) { return !(f instanceof File); })) { toast(L().zvWait); ZV.forEach(function (k) { if (!(zvDosya[k] instanceof File)) { delete zvDosya[k]; zvIndir(k); } }); return; }
+      var veri = { files: fs, text: zvMetin };
+      if (!navigator.canShare(veri)) veri = { files: fs };
+      navigator.share(veri).catch(function () {});
+    };
   }
 
   build();
