@@ -374,8 +374,8 @@ window.SHOP = {
     var sample = '<ul class="grid">' + ((H.sample || []).map(byCode).filter(Boolean).concat(
       H.sample ? [] : groups.map(function (g) { return g.items.filter(function (p) { return p.models.length; })[0] || g.items[0]; }))).slice(0, 8).map(card).join("") + "</ul>";
 
-    // varsayılan palet: 55B (19 renk — bir ailenin tamamı ana sayfada rahat görünür; K 54 renkle çok uzun) (03.12)
-    var palK = -1; groups.forEach(function (g, i) { if (g.big === "55B") palK = i; }); if (palK < 0) groups.forEach(function (g, i) { if (g.big === "K") palK = i; }); if (palK < 0) palK = 0;
+    // varsayılan palet: K (kullanıcı 03.12: «ana sayfada sadece K ailesi olsun» — tüm renkleriyle)
+    var palK = 0; groups.forEach(function (g, i) { if (g.big === "K") palK = i; });
     /* ---- palitra: serinin bütün renkleri zımba-dişli şeritler hâlinde (renk kartelası) ---- */
     var palTabs = groups.map(function (g, i) {
       return '<button type="button" data-pal="' + i + '"' + (i === palK ? ' class="is-on"' : "") + ">" + esc(g.big) + "</button>";
